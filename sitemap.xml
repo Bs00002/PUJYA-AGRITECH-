@@ -180,4 +180,12 @@
     <priority>0.5</priority>
   </url>
 
+  <!-- Terms & Conditions Page -->
+  <url>
+    <loc>https://pujyaagritech.com/terms-and-conditions</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
 </urlset>
