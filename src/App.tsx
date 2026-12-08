@@ -10,6 +10,7 @@ import { BlogView } from './components/BlogView';
 import { AboutUs } from './components/AboutUs';
 import { ContactView } from './components/ContactView';
 import { ContactModal } from './components/ContactModal';
+import { PrivacyPolicyView } from './components/PrivacyPolicyView';
 import { AdminPanel } from './components/AdminPanel';
 import { Footer } from './components/Footer';
 import { SEOHead } from './components/SEOHead';
@@ -23,6 +24,7 @@ const TAB_TO_PATH: Record<string, string> = {
   blog: '/blog',
   about: '/about',
   contact: '/contact',
+  'privacy-policy': '/privacy-policy',
 };
 
 const PATH_TO_TAB: Record<string, string> = {
@@ -33,6 +35,7 @@ const PATH_TO_TAB: Record<string, string> = {
   '/blog': 'blog',
   '/about': 'about',
   '/contact': 'contact',
+  '/privacy-policy': 'privacy-policy',
 };
 
 // Global Organization & LocalBusiness JSON-LD Schema
@@ -111,6 +114,7 @@ function MainLayout() {
         else if (path.startsWith('/blog')) matchedTab = 'blog';
         else if (path.startsWith('/about')) matchedTab = 'about';
         else if (path.startsWith('/contact')) matchedTab = 'contact';
+        else if (path.startsWith('/privacy-policy')) matchedTab = 'privacy-policy';
         else matchedTab = 'home';
       }
       setActiveTab(matchedTab);
@@ -321,6 +325,22 @@ function MainLayout() {
           canonicalPath: '/contact',
           jsonLd: [GLOBAL_ORGANIZATION_SCHEMA, GLOBAL_LOCAL_BUSINESS_SCHEMA],
         };
+      case 'privacy-policy':
+        return {
+          title: 'Privacy Policy | Pujya Agritech',
+          description: 'Read Pujya Agritech’s Privacy Policy explaining how we handle website enquiries, project consultation forms, WhatsApp links, AI assistant queries, and browser storage.',
+          canonicalPath: '/privacy-policy',
+          jsonLd: [
+            GLOBAL_ORGANIZATION_SCHEMA,
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pujyaagritech.com/' },
+                { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: 'https://pujyaagritech.com/privacy-policy' },
+              ],
+            },
+          ],
+        };
       default:
         return {
           title: 'Pujya Agritech | Greenhouse, Polyhouse & Protected Cultivation Solutions',
@@ -440,6 +460,13 @@ function MainLayout() {
 
             {activeTab === 'contact' && (
               <ContactView onSubmitSuccess={(msg) => setToastMessage(msg)} />
+            )}
+
+            {activeTab === 'privacy-policy' && (
+              <PrivacyPolicyView
+                onNavigateHome={() => handleTabChange('home')}
+                onNavigateContact={() => handleTabChange('contact')}
+              />
             )}
           </motion.div>
         </AnimatePresence>
