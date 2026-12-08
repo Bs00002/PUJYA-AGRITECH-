@@ -58,99 +58,160 @@ export const TermsConditionsView: React.FC<TermsConditionsViewProps> = ({
       number: '2',
       title: 'Website Purpose',
       content: (
-        <p>
-          This Website is strictly an informational and lead-generation platform for Pujya Agritech&apos;s agricultural infrastructure and protected cultivation business. Visitors may browse company background, completed project showcases, greenhouse and shade net solutions, and technical resources, or submit project enquiries. This Website does <strong>not</strong> offer online shopping, a shopping cart, online ordering, or online payment processing.
-        </p>
+        <div className="space-y-3">
+          <p>
+            This Website is an informational and lead-generation platform for Pujya Agritech&apos;s agricultural infrastructure and protected cultivation business. Visitors may browse company information, completed project showcases, greenhouse and shade net solutions, and technical resources, or submit project enquiries.
+          </p>
+          <p>
+            This Website does <strong>not</strong> offer online shopping, a shopping cart, online ordering, or online payment processing.
+          </p>
+        </div>
       ),
     },
     {
       number: '3',
       title: 'Product and Service Information',
       content: (
-        <p>
-          Descriptions, specifications, photographs, videos, and brochures of greenhouses, polyhouses, shade net houses, poly tunnels, irrigation systems, and structural materials presented on this Website are provided for general reference. Actual structural designs, material specifications, and project scopes depend on site conditions, crop requirements, and formal written quotations agreed upon separately with Pujya Agritech.
-        </p>
+        <div className="space-y-3">
+          <p>
+            Descriptions, specifications, photographs, videos, and brochures of greenhouses, polyhouses, shade net houses, poly tunnels, irrigation systems, and structural materials presented on this Website are provided for general reference.
+          </p>
+          <p>
+            Actual structural designs, material specifications, and project scopes depend on site conditions, crop requirements, and formal written quotations agreed upon separately with Pujya Agritech.
+          </p>
+        </div>
       ),
     },
     {
       number: '4',
       title: 'Technical Information and Estimates',
       content: (
-        <p>
-          Any cost calculators, area estimates, agronomic articles, or subsidy-related guidance (including references to NHB or MIDH schemes) on this Website are indicative only. Final project pricing, engineering drawings, and government subsidy eligibility depend on on-site assessment, prevailing material costs, official scheme guidelines, and formal written agreements.
-        </p>
+        <div className="space-y-3">
+          <p>
+            Any cost calculators, area estimates, agronomic articles, or subsidy-related guidance, including references to NHB or MIDH schemes, on this Website are indicative only.
+          </p>
+          <p>
+            Final project pricing, engineering drawings, and government subsidy eligibility depend on site assessment, prevailing material costs, official scheme guidelines, and applicable written agreements. Visitors should verify subsidy information with the relevant government authorities.
+          </p>
+        </div>
       ),
     },
     {
       number: '5',
       title: 'Project Enquiries and Consultations',
       content: (
-        <p>
-          Submitting a contact form, project consultation request, or brochure download form does not create a binding contract, project commitment, or service obligation between you and Pujya Agritech. All commercial engagements are governed exclusively by separate written proposals, quotations, or contracts executed by authorized representatives of Pujya Agritech.
-        </p>
+        <div className="space-y-3">
+          <p>
+            Submitting a contact form, project consultation request, or brochure download form does not create a binding contract, project commitment, or service obligation between you and Pujya Agritech.
+          </p>
+          <p>
+            Any project quotation, technical specification, timeline, warranty, or other commercial commitment will be valid only when confirmed in writing by an authorized representative of Pujya Agritech.
+          </p>
+          <p>
+            All commercial engagements are governed by separate written proposals, quotations, or contracts agreed upon by the relevant parties.
+          </p>
+        </div>
       ),
     },
     {
       number: '6',
       title: 'Intellectual Property and Website Content',
       content: (
-        <p>
-          All content on this Website—including text, logos, branding, graphics, project photography, videos, technical diagrams, and downloadable brochures—is the property of Pujya Agritech or used with permission, and is protected under applicable intellectual property laws. You may view and download materials solely for personal, non-commercial evaluation of our services. You may not reproduce, republish, distribute, or modify Website content for commercial purposes without prior written consent.
-        </p>
+        <div className="space-y-3">
+          <p>
+            Website content, including text, logos, branding, graphics, project photographs, videos, technical diagrams, and downloadable brochures, is owned by Pujya Agritech or used with permission, as applicable, and is protected under applicable intellectual property laws.
+          </p>
+          <p>
+            You may view and download materials solely for personal, non-commercial evaluation of our services. You may not reproduce, republish, distribute, or modify Website content for commercial purposes without prior written consent from the respective rights holder.
+          </p>
+        </div>
       ),
     },
     {
       number: '7',
       title: 'Third-Party Links',
       content: (
-        <p>
-          This Website contains links to external platforms and services, including WhatsApp (<code className="text-xs bg-[#F5F8F5] px-1.5 py-0.5 rounded border border-[#E4EAE5]">wa.me</code>), Google Maps, Instagram, Facebook, and IndiaMART. These links are provided for your convenience. Pujya Agritech does not control and is not responsible for the content, availability, or practices of third-party websites or messaging platforms.
-        </p>
+        <div className="space-y-3">
+          <p>
+            This Website contains links to external platforms and services, including WhatsApp (<code className="text-xs bg-[#F5F8F5] px-1.5 py-0.5 rounded border border-[#E4EAE5]">wa.me</code>), Google Maps, Instagram, Facebook, and IndiaMART. These links are provided for convenience.
+          </p>
+          <p>
+            Pujya Agritech does not control and is not responsible for the content, availability, terms, privacy policies, or practices of third-party websites and platforms. Your use of those services is subject to their respective terms and policies.
+          </p>
+        </div>
       ),
     },
     {
       number: '8',
       title: 'AI Assistant and Informational Disclaimer',
       content: (
-        <p>
-          The on-site AI Agronomy &amp; Polyhouse Assistant provides automated, general informational responses based on user prompts. It is not a licensed engineer, agronomist, financial advisor, or legal advisor, and its responses do not constitute official quotations, engineering certifications, or binding commitments. Please consult our engineering team directly before making project or investment decisions.
-        </p>
+        <div className="space-y-3">
+          <p>
+            The on-site AI Agronomy &amp; Polyhouse Assistant provides automated, general informational responses based on user prompts.
+          </p>
+          <p>
+            It is not a substitute for advice from a qualified engineer, agronomist, financial advisor, or legal professional. Its responses do not constitute official quotations, engineering certifications, professional guarantees, or binding commitments.
+          </p>
+          <p>
+            Please consult the relevant professionals and Pujya Agritech&apos;s engineering team before making project, technical, or investment decisions based on information provided by the AI Assistant.
+          </p>
+        </div>
       ),
     },
     {
       number: '9',
       title: 'Website Availability',
       content: (
-        <p>
-          We aim to keep this Website accurate and accessible, but we do not guarantee uninterrupted, error-free, or continuous availability. We may modify, suspend, or discontinue any part of the Website, its content, or its tools at any time without prior notice.
-        </p>
+        <div className="space-y-3">
+          <p>
+            We aim to keep this Website accurate and accessible, but we do not guarantee uninterrupted, error-free, or continuous availability.
+          </p>
+          <p>
+            We may modify, suspend, or discontinue any part of the Website, its content, or its tools at any time, subject to applicable law.
+          </p>
+        </div>
       ),
     },
     {
       number: '10',
       title: 'Limitation of Liability',
       content: (
-        <p>
-          To the fullest extent permitted by applicable law, Pujya Agritech shall not be liable for any direct, indirect, incidental, or consequential loss or damage arising from your use of, or inability to use, this Website, or from reliance on any general technical information, estimates, or AI-generated responses published on the Website.
-        </p>
+        <div className="space-y-3">
+          <p>
+            To the fullest extent permitted by applicable law, Pujya Agritech shall not be liable for losses or damages arising from the use of, or inability to use, this Website, or reliance on general technical information, estimates, or AI-generated responses published on the Website.
+          </p>
+          <p>
+            Nothing in these Terms &amp; Conditions excludes or limits liability where such exclusion or limitation is not permitted under applicable law.
+          </p>
+        </div>
       ),
     },
     {
       number: '11',
       title: 'Changes to Terms',
       content: (
-        <p>
-          We may revise these Terms &amp; Conditions from time to time by updating this page and revising the &ldquo;Last Updated&rdquo; date below the heading. Continued use of the Website after changes are posted constitutes acceptance of the updated Terms &amp; Conditions.
-        </p>
+        <div className="space-y-3">
+          <p>
+            We may revise these Terms &amp; Conditions from time to time by updating this page and revising the &ldquo;Last Updated&rdquo; date.
+          </p>
+          <p>
+            Continued use of the Website after revised terms are published constitutes acceptance of the updated Terms &amp; Conditions, to the extent permitted by applicable law.
+          </p>
+        </div>
       ),
     },
     {
       number: '12',
       title: 'Governing Law and Jurisdiction',
       content: (
-        <p>
-          These Terms &amp; Conditions are governed by and construed in accordance with the laws of India. Any disputes arising out of or relating to the use of this Website shall be subject to the exclusive jurisdiction of the competent courts in Ahmedabad, Gujarat, India.
-        </p>
+        <div className="space-y-3">
+          <p>
+            These Terms &amp; Conditions are governed by and construed in accordance with the laws of India.
+          </p>
+          <p>
+            Subject to applicable law, disputes arising out of or relating to the use of this Website shall be subject to the jurisdiction of the competent courts in Ahmedabad, Gujarat, India.
+          </p>
+        </div>
       ),
     },
     {
