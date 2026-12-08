@@ -260,9 +260,13 @@ export const Footer: React.FC<FooterProps> = ({
               Privacy Policy
             </a>
             <span className="text-white/20">|</span>
-            <span className="hover:text-white cursor-pointer transition-colors">
+            <a
+              href="/terms-and-conditions"
+              onClick={(e) => handleNavClick('terms-and-conditions', e)}
+              className="hover:text-white cursor-pointer transition-colors"
+            >
               Terms & Conditions
-            </span>
+            </a>
           </div>
 
         </div>

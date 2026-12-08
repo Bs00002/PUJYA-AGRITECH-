@@ -11,6 +11,7 @@ import { AboutUs } from './components/AboutUs';
 import { ContactView } from './components/ContactView';
 import { ContactModal } from './components/ContactModal';
 import { PrivacyPolicyView } from './components/PrivacyPolicyView';
+import { TermsConditionsView } from './components/TermsConditionsView';
 import { AdminPanel } from './components/AdminPanel';
 import { Footer } from './components/Footer';
 import { SEOHead } from './components/SEOHead';
@@ -25,6 +26,7 @@ const TAB_TO_PATH: Record<string, string> = {
   about: '/about',
   contact: '/contact',
   'privacy-policy': '/privacy-policy',
+  'terms-and-conditions': '/terms-and-conditions',
   admin: '/admin',
 };
 
@@ -37,6 +39,7 @@ const PATH_TO_TAB: Record<string, string> = {
   '/about': 'about',
   '/contact': 'contact',
   '/privacy-policy': 'privacy-policy',
+  '/terms-and-conditions': 'terms-and-conditions',
   '/admin': 'admin',
 };
 
@@ -117,6 +120,7 @@ function MainLayout() {
         else if (path.startsWith('/about')) matchedTab = 'about';
         else if (path.startsWith('/contact')) matchedTab = 'contact';
         else if (path.startsWith('/privacy-policy')) matchedTab = 'privacy-policy';
+        else if (path.startsWith('/terms-and-conditions')) matchedTab = 'terms-and-conditions';
         else if (path.startsWith('/admin')) matchedTab = 'admin';
         else matchedTab = 'home';
       }
@@ -344,6 +348,22 @@ function MainLayout() {
             },
           ],
         };
+      case 'terms-and-conditions':
+        return {
+          title: 'Terms & Conditions | Pujya Agritech',
+          description: 'Read Pujya Agritech’s Terms & Conditions governing use of our agricultural infrastructure and protected cultivation informational website, project enquiries, and technical resources.',
+          canonicalPath: '/terms-and-conditions',
+          jsonLd: [
+            GLOBAL_ORGANIZATION_SCHEMA,
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pujyaagritech.com/' },
+                { '@type': 'ListItem', position: 2, name: 'Terms & Conditions', item: 'https://pujyaagritech.com/terms-and-conditions' },
+              ],
+            },
+          ],
+        };
       default:
         return {
           title: 'Pujya Agritech | Greenhouse, Polyhouse & Protected Cultivation Solutions',
@@ -469,6 +489,14 @@ function MainLayout() {
               <PrivacyPolicyView
                 onNavigateHome={() => handleTabChange('home')}
                 onNavigateContact={() => handleTabChange('contact')}
+              />
+            )}
+
+            {activeTab === 'terms-and-conditions' && (
+              <TermsConditionsView
+                onNavigateHome={() => handleTabChange('home')}
+                onNavigateContact={() => handleTabChange('contact')}
+                onNavigatePrivacy={() => handleTabChange('privacy-policy')}
               />
             )}
           </motion.div>
