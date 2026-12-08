@@ -25,6 +25,7 @@ const TAB_TO_PATH: Record<string, string> = {
   about: '/about',
   contact: '/contact',
   'privacy-policy': '/privacy-policy',
+  admin: '/admin',
 };
 
 const PATH_TO_TAB: Record<string, string> = {
@@ -36,6 +37,7 @@ const PATH_TO_TAB: Record<string, string> = {
   '/about': 'about',
   '/contact': 'contact',
   '/privacy-policy': 'privacy-policy',
+  '/admin': 'admin',
 };
 
 // Global Organization & LocalBusiness JSON-LD Schema
@@ -115,6 +117,7 @@ function MainLayout() {
         else if (path.startsWith('/about')) matchedTab = 'about';
         else if (path.startsWith('/contact')) matchedTab = 'contact';
         else if (path.startsWith('/privacy-policy')) matchedTab = 'privacy-policy';
+        else if (path.startsWith('/admin')) matchedTab = 'admin';
         else matchedTab = 'home';
       }
       setActiveTab(matchedTab);

@@ -263,13 +263,6 @@ export const Footer: React.FC<FooterProps> = ({
             <span className="hover:text-white cursor-pointer transition-colors">
               Terms & Conditions
             </span>
-            <span className="text-white/20">|</span>
-            <button
-              onClick={() => handleNavClick('admin')}
-              className="text-white/40 hover:text-white transition-colors font-mono text-[10px] uppercase tracking-wider cursor-pointer"
-            >
-              CMS ADMIN PORTAL
-            </button>
           </div>
 
         </div>
