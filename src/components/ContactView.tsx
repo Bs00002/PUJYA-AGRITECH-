@@ -38,6 +38,9 @@ export const ContactView: React.FC<ContactViewProps> = ({ onSubmitSuccess }) => 
       company: 'Individual Grower / Agribusiness',
     });
 
+    const waText = `New Pujya Agritech Contact Enquiry\n\nName: ${formData.fullName}\nPhone: ${formData.phoneNumber}\nEmail: ${formData.email || 'Not provided'}\nRequirement: ${formData.projectRequirement}\nMessage: ${formData.message || 'N/A'}`;
+    window.open(`https://wa.me/919974431960?text=${encodeURIComponent(waText)}`, '_blank');
+
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);

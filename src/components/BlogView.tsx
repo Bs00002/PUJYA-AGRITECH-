@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BLOG_POSTS } from '../data/blog';
 import { BlogPost } from '../types';
 import { ArrowRight, ChevronLeft, Calendar, Clock, User, Phone, CheckCircle2 } from 'lucide-react';
-import { useAdmin } from '../context/AdminContext';
+import { SEOHead } from './SEOHead';
 
 interface BlogViewProps {
   onOpenConsultationModal?: (itemName?: string) => void;
@@ -15,10 +15,7 @@ export const BlogView: React.FC<BlogViewProps> = ({ onOpenConsultationModal }) =
 
   useEffect(() => {
     if (selectedPost) {
-      document.title = selectedPost.seoTitle || `${selectedPost.title} | Pujya Agritech`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      document.title = 'Protected Cultivation Articles & Technical Guides | Pujya Agritech';
     }
   }, [selectedPost]);
 
@@ -110,6 +107,12 @@ export const BlogView: React.FC<BlogViewProps> = ({ onOpenConsultationModal }) =
   if (selectedPost) {
     return (
       <article className="bg-[#FAFBF9] min-h-screen py-10 sm:py-16 text-[#10232B] font-sans">
+        <SEOHead
+          title={selectedPost.seoTitle || `${selectedPost.title} | Pujya Agritech`}
+          description={selectedPost.metaDescription || selectedPost.excerpt}
+          canonicalPath={`/blog/${selectedPost.slug}`}
+          ogType="article"
+        />
         <div className="max-w-[880px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           {/* Back button */}
@@ -234,8 +237,11 @@ export const BlogView: React.FC<BlogViewProps> = ({ onOpenConsultationModal }) =
                   <img
                     src={post.featuredImage}
                     alt={post.title}
+                    width={640}
+                    height={400}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute top-3 left-3">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-900 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-md shadow-xs border border-emerald-200">
@@ -252,9 +258,9 @@ export const BlogView: React.FC<BlogViewProps> = ({ onOpenConsultationModal }) =
                     <span>{post.readTime}</span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-[#10232B] group-hover:text-[#2F7445] transition-colors leading-snug line-clamp-2">
+                  <h2 className="text-base sm:text-lg font-bold text-[#10232B] group-hover:text-[#2F7445] transition-colors leading-snug line-clamp-2 min-h-[3.1rem]">
                     {post.title}
-                  </h3>
+                  </h2>
 
                   <p className="text-xs sm:text-[13px] text-gray-600 line-clamp-3 leading-relaxed font-normal">
                     {post.excerpt}

@@ -103,19 +103,20 @@ export const BrochureLeadModal: React.FC<BrochureLeadModalProps> = ({
     };
 
     try {
-      // Save lead using existing backend API (/api/quotes)
+      // Save lead to backend API (/api/quotes) when Node server is available; gracefully continue on static hosting (404)
       const response = await fetch('/api/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
-      });
+      }).catch(() => null);
 
-      const data = await response.json().catch(() => null);
-
-      if (!response.ok || (data && data.success === false)) {
-        setIsSubmitting(false);
-        setApiError('Something went wrong. Please try again.');
-        return;
+      if (response && response.ok) {
+        const data = await response.json().catch(() => null);
+        if (data && data.success === false) {
+          setIsSubmitting(false);
+          setApiError('Something went wrong. Please try again.');
+          return;
+        }
       }
 
       // Store in AdminContext for local admin storage integration

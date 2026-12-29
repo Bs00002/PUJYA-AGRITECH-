@@ -254,7 +254,7 @@ function MainLayout() {
   const handleSelectProject = (slug: string) => {
     setSelectedProjectSlug(slug);
     setActiveTab('projects');
-    window.history.pushState({}, '', `/projects#${slug}`);
+    window.history.pushState({}, '', `/projects/${slug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -311,9 +311,11 @@ function MainLayout() {
       }
       case 'projects':
         return {
-          title: 'Turnkey Protected Cultivation Projects & Infrastructure | Pujya Agritech (Pujya Sales Corporation)',
+          title: selectedProjectSlug
+            ? `${selectedProjectSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} | Pujya Agritech Project`
+            : 'Turnkey Protected Cultivation Projects & Infrastructure | Pujya Agritech (Pujya Sales Corporation)',
           description: 'View commercial Poly House, Greenhouse, Shade Net House, and Drip Irrigation turnkey EPC project execution case studies across India by Pujya Agritech (Pujya Sales Corporation).',
-          canonicalPath: '/projects',
+          canonicalPath: selectedProjectSlug ? `/projects/${selectedProjectSlug}` : '/projects',
           jsonLd: [
             GLOBAL_ORGANIZATION_SCHEMA,
             {
@@ -321,6 +323,9 @@ function MainLayout() {
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pujyaagritech.com/' },
                 { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://pujyaagritech.com/projects' },
+                ...(selectedProjectSlug
+                  ? [{ '@type': 'ListItem', position: 3, name: selectedProjectSlug.replace(/-/g, ' '), item: `https://pujyaagritech.com/projects/${selectedProjectSlug}` }]
+                  : []),
               ],
             },
           ],
@@ -343,7 +348,7 @@ function MainLayout() {
         };
       case 'blog':
         return {
-          title: 'Protected Farming Technical Articles & Agronomy Insights | Pujya Agritech',
+          title: 'Protected Cultivation Articles & Technical Guides | Pujya Agritech',
           description: 'Read technical greenhouse engineering guides, polyhouse construction advice, drip irrigation strategies, and protected cultivation agronomy insights by Pujya Agritech.',
           canonicalPath: '/blog',
           jsonLd: [

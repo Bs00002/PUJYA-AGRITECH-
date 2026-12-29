@@ -91,7 +91,7 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
       <SEOHead
         title={`${project.title} | Pujya Agritech Protected Cultivation Portfolio`}
         description={`Explore the ${project.title} protected cultivation project by Pujya Agritech in ${project.location}. View project specifications and information.`}
-        slug={`projects/${project.slug}`}
+        canonicalPath={`/projects/${project.slug}`}
         jsonLd={jsonLd}
       />
 

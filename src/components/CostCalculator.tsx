@@ -142,18 +142,22 @@ export const CostCalculator: React.FC<CostCalculatorProps> = ({
           cropInterest: formData.cropIntended,
           notes: `Farm Pond: ${formData.includeFarmPond ? formData.pondCapacityKL + ' KL' : 'No'}. Automation: ${formData.includeAutomation ? 'Yes' : 'No'}. Notes: ${formData.additionalNotes}`
         })
-      });
+      }).catch(() => null);
 
-      const data = await response.json();
-      if (data.success) {
+      const data = response && response.ok ? await response.json().catch(() => null) : null;
+      if (data && data.success) {
         setSubmittedMessage(`Thank you ${formData.name}! Your quote request (ID: ${data.quote.id}) and Detailed DPR Calculation have been submitted. A Pujya Agritech project manager will contact you within 24 hours.`);
         onSubmitQuoteSuccess(data.quote.id);
       } else {
-        alert(data.error || 'Failed to submit quote request.');
+        // Fallback for static hosting: open WhatsApp with full calculation summary
+        const waText = `New Pujya Agritech Cost Estimator Quote\n\nName: ${formData.name}\nPhone: ${formData.phone}\nLocation: ${formData.city ? formData.city + ', ' : ''}${formData.state}\nStructure: ${formData.structureType.toUpperCase()}\nArea: ${calculation.totalAreaSqm} sq.m\nCrop: ${formData.cropIntended || 'General'}`;
+        window.open(`https://wa.me/919974431960?text=${encodeURIComponent(waText)}`, '_blank');
+        setSubmittedMessage(`Thank you ${formData.name}! Your calculation summary has been prepared for WhatsApp consultation with Pujya Agritech.`);
       }
-    } catch (err) {
-      console.error(err);
-      alert('Error connecting to Pujya Agritech servers. Please try again.');
+    } catch {
+      const waText = `New Pujya Agritech Cost Estimator Quote\n\nName: ${formData.name}\nPhone: ${formData.phone}\nStructure: ${formData.structureType.toUpperCase()}\nArea: ${calculation.totalAreaSqm} sq.m`;
+      window.open(`https://wa.me/919974431960?text=${encodeURIComponent(waText)}`, '_blank');
+      setSubmittedMessage(`Thank you ${formData.name}! Opening WhatsApp to connect with our engineering team.`);
     } finally {
       setIsSubmitting(false);
     }

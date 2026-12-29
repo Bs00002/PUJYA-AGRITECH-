@@ -300,10 +300,13 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem(STORAGE_KEYS.ENQUIRIES, JSON.stringify(enquiries));
   }, [enquiries]);
 
-  // Auth Methods - Server Session Validation
+  // Auth Methods - Server Session Validation (only when accessing /admin)
   useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.pathname.startsWith('/admin')) {
+      return;
+    }
     fetch('/api/admin/session')
-      .then((res) => res.json())
+      .then((res) => (res.ok ? res.json() : { authenticated: false }))
       .then((data) => {
         if (data.authenticated) {
           setIsAdminLoggedIn(true);

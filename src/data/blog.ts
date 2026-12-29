@@ -4,12 +4,12 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: 'post-nvph',
     slug: 'naturally-ventilated-polyhouse-nvph-guide',
-    title: 'Naturally Ventilated Polyhouse (NVPH): The Complete Engineering, Subsidy, and High-Yield Cultivation Guide',
+    title: 'Naturally Ventilated Polyhouse (NVPH): Engineering & Subsidy Guide',
     category: 'Naturally Ventilated Polyhouse',
     author: 'Pujya Agritech Engineering Division',
     date: 'March 2026',
     featuredImage: '/projects/vinayaka-farm/vinayaka-exterior-polyhouse.jpg',
-    excerpt: 'An authoritative technical guide to Naturally Ventilated Polyhouses (NVPH) in India. Covers structural aerodynamics, IS 14462 norms, 50% MIDH/NHB subsidies, climate mechanics, and commercial crop economics.',
+    excerpt: 'Covers IS 14462 structural norms, 50% MIDH/NHB subsidies, passive aerodynamics, and commercial crop economics in India.',
     content: `Naturally Ventilated Poly Houses (NVPH) represent the backbone of commercial protected agriculture across India. Engineered to operate without active mechanical cooling, an NVPH utilizes thermodynamic chimney effects and cross-ventilation physics to create an optimal crop micro-climate at a fraction of the operating cost of powered climate systems.
 
 1. Structural Engineering and Aerodynamic Geometry
@@ -49,12 +49,12 @@ High-value horticultural crops thrive in an NVPH, achieving yields 3x to 5x high
   {
     id: 'post-fan-pad',
     slug: 'fan-and-pad-polyhouse-climate-control-guide',
-    title: 'Fan & Pad Polyhouse: Engineering Precision Micro-Climates for Extreme Summer Heat',
+    title: 'Fan & Pad Polyhouse: Precision Cooling for Summer Heat',
     category: 'Fan & Pad Polyhouse',
     author: 'Pujya Agritech Climate Engineering Team',
     date: 'March 2026',
     featuredImage: '/projects/shree-laxminarayan/shree-laxminarayan-fan-pad-exterior.jpg',
-    excerpt: 'How evaporative cooling pads and heavy-duty axial exhaust fans enable commercial cultivation of Dutch Roses, Gerbera, and Strawberries in 42°C+ summer environments across India.',
+    excerpt: 'How evaporative cooling pads and axial exhaust fans enable Dutch Roses, Gerbera, and Strawberries in 42°C+ summers.',
     content: `When ambient summer temperatures soar past 40°C across northern, western, and central India, passive natural ventilation reaches its physiological limits. For temperature-sensitive crops like Dutch export roses, gerbera, carnations, and strawberries, Fan & Pad climate-controlled polyhouses provide the only viable year-round commercial solution.
 
 1. Operating Principles of Evaporative Cooling
@@ -89,12 +89,12 @@ Fan & Pad greenhouses transform arid climates into prime horticultural productio
   {
     id: 'post-shade-net',
     slug: 'dome-shape-vs-flat-type-net-house-guide',
-    title: 'Dome Shape vs Flat Type Net House: Choosing the Best Shade Net Structure for High-Value Farming',
+    title: 'Dome Shape vs Flat Type Net House: Structure Comparison',
     category: 'Shade Net Houses',
     author: 'Pujya Agritech Agronomy Team',
     date: 'February 2026',
     featuredImage: '/projects/gabbar-farm/gabbar-farm-06.jpg',
-    excerpt: 'An in-depth structural and agricultural comparison between curved Dome Shape Net Houses and Flat Roof Cable Net Houses for vegetable crops, commercial nurseries, and fruit orchards.',
+    excerpt: 'Compare curved Dome Shape and Flat Roof Cable Net Houses for vegetable crops, commercial nurseries, and fruit orchards.',
     content: `Shade net houses provide an ideal middle ground between cost-effective outdoor farming and fully enclosed polyhouses. In tropical, sub-tropical, and high-sunlight agro-climatic zones, net houses protect crops against excessive solar irradiance, high wind speeds, hailstorms, and destructive vector-borne pests like thrips and whiteflies.
 
 When investing in a shade net facility, growers typically choose between two primary structural paradigms: the aerodynamic Dome Shape Net House and the high-tension Flat Type Net House.
@@ -129,12 +129,12 @@ Both net house architectures pair seamlessly with modern micro-irrigation:
   {
     id: 'post-wire-rope',
     slug: 'cable-purline-wire-rope-net-house-guide',
-    title: 'Cable Purline Wire Rope Net House: High-Wind Resistance and Large-Scale Protected Agriculture',
+    title: 'Wire Rope Net House: High-Wind Protected Farming',
     category: 'Wire Rope Net House',
     author: 'Pujya Agritech Structural EPC Division',
     date: 'February 2026',
     featuredImage: '/projects/jodhpur-rajasthan/jodhpur-photo-01.jpg',
-    excerpt: 'Engineering principles of Cable Purline Wire Rope Net Houses for arid and wind-prone zones like Rajasthan, Gujarat, and Kutch. Heavy-duty tension cables, deadman anchor blocks, and orchard hail protection.',
+    excerpt: 'Heavy-duty tension cables, deadman anchor blocks, and hail protection engineered for wind-prone Rajasthan and Gujarat zones.',
     content: `In arid and semi-arid agricultural belts such as Western Rajasthan (Jodhpur, Bikaner, Jaisalmer) and Gujarat (Kutch, Saurashtra), high-velocity seasonal dust storms and gusting winds (exceeding 100 km/h) present a formidable challenge to conventional rigid greenhouse frames.
 
 The Cable Purline Wire Rope Net House addresses this challenge through tensile structural engineering, replacing rigid steel purlins with flexible high-tensile galvanized wire rope networks anchored to reinforced concrete foundations.
@@ -165,12 +165,12 @@ Wire rope net houses have revolutionized commercial fruit growing across India:
   {
     id: 'post-selection',
     slug: 'selecting-the-right-greenhouse-structure',
-    title: 'Selecting the Right Protected Cultivation Structure for Your Site',
+    title: 'Selecting the Right Greenhouse Structure for Your Site',
     category: 'Protected Cultivation',
     author: 'Pujya Agritech Technical Team',
     date: 'January 2026',
     featuredImage: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
-    excerpt: 'A practical guide on evaluating local climate, wind patterns, water chemistry, and crop economics when choosing between Naturally Ventilated Poly Houses, Shade Net Houses, and Climate Controlled Greenhouses.',
+    excerpt: 'Evaluate local climate, wind patterns, water chemistry, and crop ROI when choosing between NVPH, Shade Net, and Fan & Pad.',
     content: `Protected cultivation requires selecting the appropriate structural design and cladding materials based on regional temperatures, wind exposure, solar radiation, and target crop economics.
 
 1. Regional Climate Assessment:
@@ -188,12 +188,12 @@ Before investing in structure construction, align capital costs with local marke
   {
     id: 'post-water-harvesting',
     slug: 'water-harvesting-farm-pond-planning',
-    title: 'Farm Pond Rainwater Harvesting for Year-Round Drip Irrigation',
+    title: 'Farm Pond Rainwater Harvesting for Drip Irrigation',
     category: 'Water Conservation',
     author: 'Pujya Agritech Water Solutions Team',
     date: 'January 2026',
     featuredImage: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1200&q=80',
-    excerpt: 'How capturing polyhouse roof runoff and storing water in HDPE geo-membrane lined farm ponds provides zero-salinity water security for commercial horticulture.',
+    excerpt: 'Capture polyhouse roof runoff in HDPE geo-membrane farm ponds for zero-salinity water security year-round.',
     content: `Water security is essential for successful commercial protected cultivation. Capturing rainwater runoff from polyhouse roof gutters offers a clean, zero-salinity water source ideal for sensitive horticulture crops.
 
 1. Rainwater Catchment Potential:
