@@ -15,7 +15,10 @@ export const PujyaLogo: React.FC<PujyaLogoProps> = ({
     <div className={`inline-flex items-center select-none ${className}`}>
       <img
         src="/logo.png"
-        alt="Pujya Agritech Logo"
+        alt="Pujya Agritech (Pujya Sales Corporation) Logo"
+        width={180}
+        height={typeof height === 'number' ? height : 56}
+        decoding="async"
         className={`object-contain transition-opacity duration-300 ${
           variant === 'dark' ? 'brightness-0 invert' : ''
         }`}

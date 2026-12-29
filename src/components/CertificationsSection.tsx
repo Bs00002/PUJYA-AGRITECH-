@@ -246,8 +246,11 @@ export const CertificationsSection: React.FC = () => {
                     <img
                       src={cert.imagePreview}
                       alt={cert.title}
+                      width={400}
+                      height={300}
                       className="w-full h-full object-contain rounded shadow-2xs group-hover:scale-[1.03] transition-transform duration-300 ease-out"
                       loading="lazy"
+                      decoding="async"
                     />
 
                     {/* Zoom Hover Overlay Indicator */}

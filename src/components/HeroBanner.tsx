@@ -19,6 +19,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           loop
           muted
           playsInline
+          preload="metadata"
           poster="/who-we-are-bg.jpeg"
           className="w-full h-full object-cover object-center scale-[1.02]"
         >
