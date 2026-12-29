@@ -11,6 +11,13 @@ export interface FAQItem {
 
 export const FAQ_DATA: FAQItem[] = [
   {
+    id: 'faq-0',
+    category: 'PAN-INDIA & TURNKEY',
+    question: 'Is Pujya Agritech the official website of Pujya Sales Corporation?',
+    answer: 'Yes. Pujya Agritech (pujyaagritech.com) is the official brand and website of Pujya Sales Corporation, established in 2017 in Ahmedabad, Gujarat. All commercial greenhouse, polyhouse, shade net house, drip irrigation, and agricultural material enquiries for Pujya Sales Corporation are handled directly through Pujya Agritech.',
+    highlight: 'Official Brand Platform: Pujya Agritech = Pujya Sales Corporation (Ahmedabad, Gujarat).',
+  },
+  {
     id: 'faq-1',
     category: 'SUBSIDY & COST',
     question: 'What is the setup cost of a 1-acre commercial polyhouse in India with NHB subsidy?',
@@ -211,7 +218,8 @@ export const AEOFAQSection: React.FC = () => {
           </div>
 
           <a
-            href="tel:+919824000000"
+            href="tel:+919974431960"
+            aria-label="Call Pujya Agritech Experts on +91 99744 31960"
             className="px-5 py-2.5 rounded-xl bg-white text-[#006B8F] hover:bg-slate-100 text-xs sm:text-sm font-extrabold uppercase tracking-wider shadow-md hover:shadow-lg transition-all shrink-0 cursor-pointer"
           >
             Consult Our Experts

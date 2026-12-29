@@ -1,4 +1,33 @@
-# Pujya Agritech - Production Robots.txt
+# Pujya Agritech (Pujya Sales Corporation) - Robots.txt
+# Explicitly allow Search Engines & AI Crawlers / Answer Engines
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
 User-agent: *
 Allow: /
 Allow: /products
@@ -9,6 +38,8 @@ Allow: /about
 Allow: /contact
 Allow: /privacy-policy
 Allow: /terms-and-conditions
+Allow: /llms.txt
+Allow: /llms-full.txt
 Allow: /certificates/
 Allow: /workflow/
 Allow: /gallery/

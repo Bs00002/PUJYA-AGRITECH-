@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "name": "pujya-agritech-web",
+  "displayName": "Pujya Agritech (Pujya Sales Corporation)",
+  "version": "1.0.0",
+  "description": "Read-only public catalog, turnkey project case studies, technical FAQs, and consultation contact endpoints for Pujya Agritech (Pujya Sales Corporation), Ahmedabad, Gujarat, India.",
+  "homepage": "https://pujyaagritech.com",
+  "documentation": "https://pujyaagritech.com/llms.txt",
+  "capabilities": {
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "resources": [
+    {
+      "uri": "https://pujyaagritech.com/llms.txt",
+      "name": "llms.txt",
+      "description": "Concise AI-readable overview of Pujya Agritech (Pujya Sales Corporation) and key site links.",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://pujyaagritech.com/llms-full.txt",
+      "name": "llms-full.txt",
+      "description": "Complete AI-readable specifications, NHB/MIDH subsidy details, executed projects, and FAQs.",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://pujyaagritech.com/sitemap.xml",
+      "name": "sitemap.xml",
+      "description": "Canonical XML sitemap of all live routes on pujyaagritech.com.",
+      "mimeType": "application/xml"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_company_info",
+      "description": "Get official brand identity, address, and service coverage for Pujya Agritech (Pujya Sales Corporation).",
+      "readOnlyHint": true
+    },
+    {
+      "name": "list_solutions",
+      "description": "List core protected cultivation structures and greenhouse material categories.",
+      "readOnlyHint": true
+    },
+    {
+      "name": "get_contact_info",
+      "description": "Get official phone, WhatsApp, email, and consultation links.",
+      "readOnlyHint": true
+    }
+  ]
+}

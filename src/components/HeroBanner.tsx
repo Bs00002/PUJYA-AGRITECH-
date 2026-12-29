@@ -34,9 +34,9 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
       {/* Centered Hero Content */}
       <div className="relative z-10 max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 w-full text-center flex flex-col items-center justify-center">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-4 sm:space-y-6 max-w-4xl mx-auto"
         >
           {/* Sub-tag: SINCE 2017 */}
@@ -55,7 +55,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
 
           {/* Paragraph Statement */}
           <p className="text-sm sm:text-base md:text-lg text-emerald-100/90 font-normal leading-relaxed max-w-2xl mx-auto pt-2">
-            Pujya Agritech has been working in protected cultivation and agricultural infrastructure since 2017, delivering practical greenhouse, polyhouse, shade-net and other protected cultivation solutions designed around real farming requirements.
+            Official platform of <strong className="text-white font-semibold">Pujya Agritech (Pujya Sales Corporation)</strong>. Since 2017, we have engineered practical greenhouse, polyhouse, shade-net, and drip irrigation infrastructure designed around real farming requirements across India.
           </p>
 
           {/* Action Buttons */}
@@ -76,6 +76,13 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                 <span>VIEW PRODUCTS</span>
               </button>
             )}
+            <a
+              href="tel:+919974431960"
+              aria-label="Call Pujya Agritech on +91 99744 31960"
+              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-emerald-200 hover:text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl border border-emerald-400/30 transition-all uppercase tracking-wider cursor-pointer text-center"
+            >
+              <span>CALL +91 99744 31960</span>
+            </a>
           </div>
         </motion.div>
       </div>

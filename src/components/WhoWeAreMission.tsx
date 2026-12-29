@@ -32,13 +32,17 @@ export const WhoWeAreMission: React.FC<WhoWeAreMissionProps> = ({
               <div className="relative rounded-2xl overflow-hidden border-2 border-white/25 bg-white/10 shadow-2xl h-[280px] sm:h-[340px] lg:h-[380px]">
                 <img
                   src={imageSrc}
+                  width={800}
+                  height={533}
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
                     if (!target.src.endsWith('/who-we-are-greenhouse.png')) {
                       target.src = '/who-we-are-greenhouse.png';
                     }
                   }}
-                  alt="Pujya Agritech Commercial Greenhouse Facility"
+                  alt="Pujya Agritech (Pujya Sales Corporation) Commercial Greenhouse Facility in Gujarat"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
@@ -65,7 +69,7 @@ export const WhoWeAreMission: React.FC<WhoWeAreMissionProps> = ({
               {/* EXACT 3 PARAGRAPHS IN CONTRASTING WHITE TEXT */}
               <div className="space-y-3.5 text-sm sm:text-base text-white/95 leading-[1.7] font-normal">
                 <p>
-                  Established in 2017 and headquartered in Ahmedabad, <strong className="text-white font-bold">Pujya Agritech</strong> is a professionally managed organization delivering advanced and reliable solutions in protected farming infrastructure across India.
+                  Established in 2017 and headquartered in Ahmedabad, <strong className="text-white font-bold">Pujya Agritech (Pujya Sales Corporation)</strong> is a professionally managed organization delivering advanced and reliable solutions in protected farming infrastructure across India.
                 </p>
                 <p>
                   With a strong foundation built on technical expertise, industry experience, and customer-centric values, we specialize in the design, supply, and execution of turnkey <strong className="text-white font-bold">Poly House, Greenhouse, Fan & Pad Cooling Systems</strong>, and <strong className="text-white font-bold">Shade Net House</strong> projects.

@@ -1,21 +1,22 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AdminProvider } from './context/AdminContext';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
-import { ProductsShowcase } from './components/ProductsShowcase';
-import { ProjectShowcase } from './components/ProjectShowcase';
-import { GalleryView } from './components/GalleryView';
-import { BlogView } from './components/BlogView';
-import { AboutUs } from './components/AboutUs';
-import { ContactView } from './components/ContactView';
-import { ContactModal } from './components/ContactModal';
-import { PrivacyPolicyView } from './components/PrivacyPolicyView';
-import { TermsConditionsView } from './components/TermsConditionsView';
-import { AdminPanel } from './components/AdminPanel';
 import { Footer } from './components/Footer';
 import { SEOHead } from './components/SEOHead';
 import { CheckCircle2 } from 'lucide-react';
+
+const ProductsShowcase = lazy(() => import('./components/ProductsShowcase').then((m) => ({ default: m.ProductsShowcase })));
+const ProjectShowcase = lazy(() => import('./components/ProjectShowcase').then((m) => ({ default: m.ProjectShowcase })));
+const GalleryView = lazy(() => import('./components/GalleryView').then((m) => ({ default: m.GalleryView })));
+const BlogView = lazy(() => import('./components/BlogView').then((m) => ({ default: m.BlogView })));
+const AboutUs = lazy(() => import('./components/AboutUs').then((m) => ({ default: m.AboutUs })));
+const ContactView = lazy(() => import('./components/ContactView').then((m) => ({ default: m.ContactView })));
+const ContactModal = lazy(() => import('./components/ContactModal').then((m) => ({ default: m.ContactModal })));
+const PrivacyPolicyView = lazy(() => import('./components/PrivacyPolicyView').then((m) => ({ default: m.PrivacyPolicyView })));
+const TermsConditionsView = lazy(() => import('./components/TermsConditionsView').then((m) => ({ default: m.TermsConditionsView })));
+const AdminPanel = lazy(() => import('./components/AdminPanel').then((m) => ({ default: m.AdminPanel })));
 
 const TAB_TO_PATH: Record<string, string> = {
   home: '/',
@@ -48,9 +49,11 @@ const GLOBAL_ORGANIZATION_SCHEMA = {
   '@type': 'Organization',
   '@id': 'https://pujyaagritech.com/#organization',
   name: 'Pujya Agritech',
+  alternateName: 'Pujya Sales Corporation',
+  legalName: 'Pujya Sales Corporation',
   url: 'https://pujyaagritech.com',
   logo: 'https://pujyaagritech.com/logo.png',
-  description: 'Manufacturer and turnkey EPC partner for Greenhouses, Naturally Ventilated Poly Houses, Shade Net Houses, Drip Irrigation, and Protected Farming Infrastructure in India.',
+  description: 'Official website of Pujya Agritech (Pujya Sales Corporation) — manufacturer and turnkey EPC partner for Greenhouses, Naturally Ventilated Poly Houses, Shade Net Houses, Drip Irrigation, and Protected Farming Infrastructure in India.',
   foundingDate: '2017',
   address: {
     '@type': 'PostalAddress',
@@ -76,6 +79,8 @@ const GLOBAL_ORGANIZATION_SCHEMA = {
   ],
   sameAs: [
     'https://www.instagram.com/pujyaagritech/',
+    'https://www.facebook.com/pujyasales',
+    'https://www.indiamart.com/pujyasalescorporation/photos.html',
   ],
 };
 
@@ -83,6 +88,7 @@ const GLOBAL_LOCAL_BUSINESS_SCHEMA = {
   '@type': 'LocalBusiness',
   '@id': 'https://pujyaagritech.com/#localbusiness',
   name: 'Pujya Agritech',
+  alternateName: 'Pujya Sales Corporation',
   image: 'https://pujyaagritech.com/who-we-are-bg.jpeg',
   telephone: ['+91 99744 31960', '+91 90814 12412'],
   email: 'info@pujyaagritech.com',
@@ -270,14 +276,29 @@ function MainLayout() {
 
         return {
           title: selectedProductSlug
-            ? `${selectedProductSlug.replace(/-/g, ' ').toUpperCase()} | Pujya Agritech`
+            ? `${selectedProductSlug.replace(/-/g, ' ').toUpperCase()} | Pujya Agritech (Pujya Sales Corporation)`
             : catName
-            ? `${catName} Catalogue & Solutions | Pujya Agritech`
-            : 'Greenhouse & Polyhouse Materials Catalogue | Pujya Agritech',
-          description: 'Explore Pujya Agritech\'s high-grade Greenhouse Materials, Naturally Ventilated Poly Houses, Fan & Pad Cooling Systems, Shade Net Houses, Insect Nets, and Drip Irrigation Systems.',
+            ? `${catName} Catalogue & Solutions | Pujya Agritech (Pujya Sales Corporation)`
+            : 'Greenhouse & Polyhouse Materials Catalogue | Pujya Agritech (Pujya Sales Corporation)',
+          description: 'Explore Pujya Agritech (Pujya Sales Corporation) Greenhouse Materials, Naturally Ventilated Poly Houses, Fan & Pad Cooling Systems, Shade Net Houses, Insect Nets, and Drip Irrigation Systems.',
           canonicalPath: selectedProductSlug ? `/products#${selectedProductSlug}` : '/products',
+          ogType: selectedProductSlug ? ('product' as const) : ('website' as const),
           jsonLd: [
             GLOBAL_ORGANIZATION_SCHEMA,
+            ...(selectedProductSlug
+              ? [
+                  {
+                    '@type': 'Product',
+                    name: selectedProductSlug.replace(/-/g, ' '),
+                    brand: {
+                      '@type': 'Brand',
+                      name: 'Pujya Agritech (Pujya Sales Corporation)',
+                    },
+                    manufacturer: { '@id': 'https://pujyaagritech.com/#organization' },
+                    url: `https://pujyaagritech.com/products#${selectedProductSlug}`,
+                  },
+                ]
+              : []),
             {
               '@type': 'BreadcrumbList',
               itemListElement: [
@@ -290,8 +311,8 @@ function MainLayout() {
       }
       case 'projects':
         return {
-          title: 'Turnkey Protected Cultivation Projects & Infrastructure | Pujya Agritech',
-          description: 'View commercial Poly House, Greenhouse, Shade Net House, and Drip Irrigation turnkey EPC project execution case studies across India by Pujya Agritech.',
+          title: 'Turnkey Protected Cultivation Projects & Infrastructure | Pujya Agritech (Pujya Sales Corporation)',
+          description: 'View commercial Poly House, Greenhouse, Shade Net House, and Drip Irrigation turnkey EPC project execution case studies across India by Pujya Agritech (Pujya Sales Corporation).',
           canonicalPath: '/projects',
           jsonLd: [
             GLOBAL_ORGANIZATION_SCHEMA,
@@ -307,30 +328,68 @@ function MainLayout() {
       case 'gallery':
         return {
           title: 'Protected Cultivation Photography & Video Documentation | Pujya Agritech',
-          description: 'Real-world photography, structural engineering execution videos, and protected farming project documentation from Pujya Agritech.',
+          description: 'Real-world photography, structural engineering execution videos, and protected farming project documentation from Pujya Agritech (Pujya Sales Corporation).',
           canonicalPath: '/gallery',
-          jsonLd: [GLOBAL_ORGANIZATION_SCHEMA],
+          jsonLd: [
+            GLOBAL_ORGANIZATION_SCHEMA,
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pujyaagritech.com/' },
+                { '@type': 'ListItem', position: 2, name: 'Gallery', item: 'https://pujyaagritech.com/gallery' },
+              ],
+            },
+          ],
         };
       case 'blog':
         return {
           title: 'Protected Farming Technical Articles & Agronomy Insights | Pujya Agritech',
-          description: 'Read technical greenhouse engineering guides, polyhouse construction advice, drip irrigation strategies, and protected cultivation agronomy insights.',
+          description: 'Read technical greenhouse engineering guides, polyhouse construction advice, drip irrigation strategies, and protected cultivation agronomy insights by Pujya Agritech.',
           canonicalPath: '/blog',
-          jsonLd: [GLOBAL_ORGANIZATION_SCHEMA],
+          jsonLd: [
+            GLOBAL_ORGANIZATION_SCHEMA,
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pujyaagritech.com/' },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://pujyaagritech.com/blog' },
+              ],
+            },
+          ],
         };
       case 'about':
         return {
-          title: 'About Us | Pujya Agritech — Protected Cultivation & Greenhouse Infrastructure',
-          description: 'Pujya Agritech (Estd. 2017, Ahmedabad & Gandhinagar, Gujarat) is a premier turnkey EPC contractor and manufacturer of polyhouses, greenhouses, shade nets, and irrigation systems in India.',
+          title: 'About Us | Pujya Agritech (Pujya Sales Corporation) — Protected Cultivation & Greenhouse Infrastructure',
+          description: 'Pujya Agritech (Pujya Sales Corporation, est. 2017, Ahmedabad & Gandhinagar, Gujarat) is a premier turnkey EPC contractor and manufacturer of polyhouses, greenhouses, shade nets, and irrigation systems in India.',
           canonicalPath: '/about',
-          jsonLd: [GLOBAL_ORGANIZATION_SCHEMA, GLOBAL_LOCAL_BUSINESS_SCHEMA],
+          jsonLd: [
+            GLOBAL_ORGANIZATION_SCHEMA,
+            GLOBAL_LOCAL_BUSINESS_SCHEMA,
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pujyaagritech.com/' },
+                { '@type': 'ListItem', position: 2, name: 'About Us', item: 'https://pujyaagritech.com/about' },
+              ],
+            },
+          ],
         };
       case 'contact':
         return {
-          title: 'Contact Pujya Agritech | Greenhouse Project Consultation & Quote',
-          description: 'Get project cost estimates, NHB/MIDH subsidy guidance, and turnkey polyhouse consultation from Pujya Agritech. Phone: +91 99744 31960 / +91 90814 12412, Email: info@pujyaagritech.com.',
+          title: 'Contact Pujya Agritech (Pujya Sales Corporation) | Greenhouse Project Consultation & Quote',
+          description: 'Get project cost estimates, NHB/MIDH subsidy guidance, and turnkey polyhouse consultation from Pujya Agritech (Pujya Sales Corporation). Phone: +91 99744 31960 / +91 90814 12412, Email: info@pujyaagritech.com.',
           canonicalPath: '/contact',
-          jsonLd: [GLOBAL_ORGANIZATION_SCHEMA, GLOBAL_LOCAL_BUSINESS_SCHEMA],
+          jsonLd: [
+            GLOBAL_ORGANIZATION_SCHEMA,
+            GLOBAL_LOCAL_BUSINESS_SCHEMA,
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pujyaagritech.com/' },
+                { '@type': 'ListItem', position: 2, name: 'Contact Us', item: 'https://pujyaagritech.com/contact' },
+              ],
+            },
+          ],
         };
       case 'privacy-policy':
         return {
@@ -366,8 +425,8 @@ function MainLayout() {
         };
       default:
         return {
-          title: 'Pujya Agritech | Greenhouse, Polyhouse & Protected Cultivation Solutions',
-          description: 'Explore Pujya Agritech for greenhouse and polyhouse infrastructure, protected cultivation materials, shade net solutions, agricultural accessories, and project consultation. BUILD • PLANT • GROW.',
+          title: 'Pujya Agritech (Pujya Sales Corporation) | Greenhouse & Polyhouse Manufacturer India',
+          description: 'Official website of Pujya Agritech (Pujya Sales Corporation), Ahmedabad, Gujarat. Turnkey Polyhouse, Greenhouse, Shade Net House & Drip Irrigation manufacturer with NHB/MIDH subsidy DPR support. BUILD • PLANT • GROW.',
           canonicalPath: '/',
           jsonLd: [
             GLOBAL_ORGANIZATION_SCHEMA,
@@ -376,8 +435,9 @@ function MainLayout() {
               '@type': 'WebSite',
               '@id': 'https://pujyaagritech.com/#website',
               url: 'https://pujyaagritech.com',
-              name: 'Pujya Agritech',
-              description: 'Greenhouse, Polyhouse & Protected Cultivation Solutions',
+              name: 'Pujya Agritech (Pujya Sales Corporation)',
+              alternateName: 'Pujya Sales Corporation',
+              description: 'Official website of Pujya Sales Corporation — Greenhouse, Polyhouse & Protected Cultivation Solutions',
             },
           ],
         };
@@ -388,7 +448,11 @@ function MainLayout() {
 
   // If viewing admin panel, show full screen Admin Panel
   if (activeTab === 'admin') {
-    return <AdminPanel onGoToSite={() => handleTabChange('home')} />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#071317]" />}>
+        <AdminPanel onGoToSite={() => handleTabChange('home')} />
+      </Suspense>
+    );
   }
 
   return (
@@ -398,6 +462,7 @@ function MainLayout() {
         title={currentSEO.title}
         description={currentSEO.description}
         canonicalPath={currentSEO.canonicalPath}
+        ogType={'ogType' in currentSEO ? currentSEO.ogType : 'website'}
         jsonLd={currentSEO.jsonLd}
       />
 
@@ -424,11 +489,12 @@ function MainLayout() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 8 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
           >
+            <Suspense fallback={<div className="min-h-[60vh] bg-white" />}>
             {activeTab === 'home' && (
               <HomeView
                 setActiveTab={handleTabChange}
@@ -499,6 +565,7 @@ function MainLayout() {
                 onNavigatePrivacy={() => handleTabChange('privacy-policy')}
               />
             )}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>
@@ -511,12 +578,16 @@ function MainLayout() {
       />
 
       {/* Consultation Modal */}
-      <ContactModal
-        isOpen={isConsultationModalOpen}
-        onClose={() => setIsConsultationModalOpen(false)}
-        onSubmitSuccess={(msg) => setToastMessage(msg)}
-        initialItemName={modalItemName}
-      />
+      {isConsultationModalOpen && (
+        <Suspense fallback={null}>
+          <ContactModal
+            isOpen={isConsultationModalOpen}
+            onClose={() => setIsConsultationModalOpen(false)}
+            onSubmitSuccess={(msg) => setToastMessage(msg)}
+            initialItemName={modalItemName}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

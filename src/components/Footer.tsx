@@ -97,11 +97,11 @@ export const Footer: React.FC<FooterProps> = ({
               <p className="text-xs font-bold tracking-widest text-[#AEE583] uppercase">
                 BUILD • PLANT • GROW
               </p>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#AEE583]/90">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#AEE583]/90">
                 Protected Cultivation Infrastructure
-              </h3>
+              </p>
               <p className="text-sm text-[#E2F1F8] leading-relaxed max-w-sm font-normal">
-                Complete greenhouse, poly house, shade net, irrigation and climate-control solutions for modern agriculture.
+                Official platform of Pujya Agritech (Pujya Sales Corporation). Complete greenhouse, poly house, shade net, irrigation and climate-control solutions for modern agriculture.
               </p>
             </div>
 
@@ -128,9 +128,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* COLUMN 1: QUICK LINKS (lg:col-span-2) */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xs font-bold font-mono tracking-widest text-[#AEE583] uppercase">
+            <h2 className="text-xs font-bold font-mono tracking-widest text-[#AEE583] uppercase">
               QUICK LINKS
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm">
               {navLinks.map((link) => (
                 <li key={link.id}>
@@ -148,9 +148,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* COLUMN 2: OUR SOLUTIONS (lg:col-span-3) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-bold font-mono tracking-widest text-[#AEE583] uppercase">
+            <h2 className="text-xs font-bold font-mono tracking-widest text-[#AEE583] uppercase">
               OUR SOLUTIONS
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm">
               {solutions.map((item) => (
                 <li key={item.id}>
@@ -170,9 +170,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* COLUMN 3: CONTACT (lg:col-span-3) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-xs font-bold font-mono tracking-widest text-[#AEE583] uppercase">
+            <h2 className="text-xs font-bold font-mono tracking-widest text-[#AEE583] uppercase">
               CONTACT
-            </h4>
+            </h2>
             
             <div className="space-y-3 text-sm text-[#E2F1F8]">
               <div className="flex items-start gap-3">

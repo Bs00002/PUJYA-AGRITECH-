@@ -358,7 +358,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onSubmitSuccess }) => 
               </div>
               <div className="pt-3 border-t border-white/15">
                 <a
-                  href="https://www.facebook.com/pujyasales?utm_source=chatgpt.com"
+                  href="https://www.facebook.com/pujyasales"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-xs font-bold text-[#AEE583] hover:text-white transition-colors"
@@ -389,7 +389,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onSubmitSuccess }) => 
               </div>
               <div className="pt-3 border-t border-white/15">
                 <a
-                  href="https://www.indiamart.com/pujyasalescorporation/photos.html?utm_source=chatgpt.com"
+                  href="https://www.indiamart.com/pujyasalescorporation/photos.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-xs font-bold text-[#AEE583] hover:text-white transition-colors"

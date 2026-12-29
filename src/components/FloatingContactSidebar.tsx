@@ -57,6 +57,7 @@ export const FloatingContactSidebar: React.FC<FloatingContactSidebarProps> = ({
             </span>
             <button
               onClick={() => setIsOpen(false)}
+              aria-label="Close quick contact menu"
               className="p-1 text-slate-400 hover:text-slate-600 rounded-md"
             >
               <X className="w-3.5 h-3.5" />
