@@ -1,12 +1,31 @@
 {
-  "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
-  "version": "1.0",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "version": "1.0.0",
+  "protocolVersion": "2025-06-18",
+  "name": "com.pujyaagritech/web",
+  "displayName": "Pujya Agritech (Pujya Sales Corporation)",
+  "description": "Read-only public catalog, turnkey project case studies, technical FAQs, and consultation contact endpoints for Pujya Agritech (Pujya Sales Corporation), Ahmedabad, Gujarat, India.",
+  "homepage": "https://pujyaagritech.com",
+  "documentation": "https://pujyaagritech.com/llms.txt",
   "serverInfo": {
     "name": "pujya-agritech-web",
     "title": "Pujya Agritech (Pujya Sales Corporation)",
     "version": "1.0.0",
-    "description": "Read-only public catalog, turnkey project case studies, technical FAQs, and consultation contact endpoints for Pujya Agritech (Pujya Sales Corporation), Ahmedabad, Gujarat, India.",
+    "description": "Read-only public catalog, turnkey project case studies, technical FAQs, and consultation contact endpoints for Pujya Agritech (Pujya Sales Corporation).",
     "websiteUrl": "https://pujyaagritech.com"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://pujyaagritech.com/.well-known/mcp/server-card.json"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pujyaagritech.com/.well-known/mcp/server-card.json"
+    }
+  ],
+  "auth": {
+    "type": "none"
   },
   "capabilities": {
     "resources": {
