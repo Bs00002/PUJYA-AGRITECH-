@@ -1,6 +1,7 @@
 # Pujya Agritech Production Apache Configuration
 Options -Indexes
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
 
 <IfModule mod_mime.c>
   AddType text/css .css
@@ -47,7 +48,7 @@ DirectoryIndex index.html
   # AI & Agent Discovery HTTP Link headers and Vary: Accept
   <FilesMatch "^(index\.html)?$">
     Header always set Vary "Accept"
-    Header always set Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\", </llms-full.txt>; rel=\"alternate\"; type=\"text/plain\", </.well-known/mcp.json>; rel=\"mcp-server\"; type=\"application/json\""
+    Header always set Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\", </llms-full.txt>; rel=\"alternate\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"mcp-server\"; type=\"application/json\""
   </FilesMatch>
 </IfModule>
 
@@ -68,10 +69,14 @@ DirectoryIndex index.html
   RewriteCond %{HTTP:Accept} text/markdown [NC]
   RewriteRule ^(products|projects|about|contact|blog|gallery|privacy-policy|terms-and-conditions)/?$ /llms-full.txt [L,T=text/markdown]
 
-  # If request is an existing physical file, serve it directly
-  RewriteCond %{REQUEST_FILENAME} -f
+  # If request is an existing physical file or directory, serve it directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Single-hop SPA fallback for client routes
-  RewriteRule ^ /index.html [L]
+  # Single-hop SPA fallback ONLY for valid client routes
+  RewriteRule ^(products|projects|gallery|blog|about|contact|privacy-policy|terms-and-conditions|admin)(/.*)?$ /index.html [L]
+
+  # Return a real HTTP 404 for genuinely missing pages
+  RewriteRule ^ - [R=404,L]
 </IfModule>
