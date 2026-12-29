@@ -4,6 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pujya Agritech (Pujya Sales Corporation) | Greenhouse &amp; Polyhouse Manufacturer India</title>
+    <script>
+      (function () {
+        var p = window.location.pathname.toLowerCase();
+        var t = {
+          '/blog': 'Protected Cultivation Articles & Technical Guides | Pujya Agritech',
+          '/products': 'Greenhouse & Polyhouse Materials Catalogue | Pujya Agritech (Pujya Sales Corporation)',
+          '/projects': 'Turnkey Protected Cultivation Projects & Infrastructure | Pujya Agritech (Pujya Sales Corporation)',
+          '/gallery': 'Protected Cultivation Photography & Video Documentation | Pujya Agritech',
+          '/about': 'About Us | Pujya Agritech (Pujya Sales Corporation) — Protected Cultivation & Greenhouse Infrastructure',
+          '/contact': 'Contact Pujya Agritech (Pujya Sales Corporation) | Greenhouse Project Consultation & Quote',
+          '/privacy-policy': 'Privacy Policy | Pujya Agritech',
+          '/terms-and-conditions': 'Terms & Conditions | Pujya Agritech'
+        };
+        if (t[p]) {
+          document.title = t[p];
+        } else if (p.indexOf('/products') === 0) {
+          document.title = t['/products'];
+        } else if (p.indexOf('/projects') === 0) {
+          document.title = t['/projects'];
+        } else if (p.indexOf('/blog') === 0) {
+          document.title = t['/blog'];
+        }
+      })();
+    </script>
     <meta name="description" content="Official website of Pujya Agritech (Pujya Sales Corporation), Ahmedabad, Gujarat. Turnkey Greenhouse, Naturally Ventilated Polyhouse, Fan &amp; Pad Cooling, Shade Net House &amp; Drip Irrigation manufacturer with NHB/MIDH subsidy DPR support." />
     <meta name="keywords" content="pujya sales corporation, pujya agritech, greenhouse manufacturer ahmedabad, polyhouse manufacturer gujarat, commercial greenhouse india, turnkey polyhouse project cost, fan and pad polyhouse gujarat, shade net house manufacturer, NHB subsidy for polyhouse, MIDH subsidy greenhouse documentation, protected cultivation EPC india, 200 micron UV poly film supplier, drip irrigation fertigation system" />
     <meta name="author" content="Pujya Agritech (Pujya Sales Corporation)" />
@@ -230,15 +254,16 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-3GmoLjqv.js"></script>
+    <script type="module" crossorigin src="/assets/index-BdLtHxLj.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-icons-Ctz8sQ5p.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-react-CiOhJ87n.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-motion-BRJSaMgm.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DkPoYil3.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bzqt_nmR.css">
   </head>
   <body class="bg-white text-[#10232B] font-sans antialiased selection:bg-[#006B8F] selection:text-white">
     <div id="root">
-      <!-- Semantic Static HTML Fallback for Non-JS Crawlers & AI Agents (Replaced on React Mount) -->
+      <!-- Semantic Static HTML Fallback for Non-JS Crawlers & AI Agents (Visually Hidden, Replaced on React Mount) -->
+      <div style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">
       <header>
         <a href="https://pujyaagritech.com/">
           <img src="https://pujyaagritech.com/logo.png" alt="Pujya Agritech (Pujya Sales Corporation) Logo" width="180" height="72" />
@@ -294,6 +319,7 @@
         <a href="https://pujyaagritech.com/privacy-policy">Privacy Policy</a>
         <a href="https://pujyaagritech.com/terms-and-conditions">Terms &amp; Conditions</a>
       </footer>
+      </div>
     </div>
   </body>
 </html>
