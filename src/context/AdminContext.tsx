@@ -86,7 +86,7 @@ const STORAGE_KEYS = {
   PRODUCTS: 'pujya_products_v4_hyphenated',
   PROJECTS: 'pujya_projects_v12_jodhpur_real',
   GALLERY: 'pujya_gallery_v12_all_anime_videos',
-  BLOG: 'pujya_blog_v3_clean',
+  BLOG: 'pujya_blog_v4_full6',
   CONTACT_INFO: 'pujya_contact_info_v3',
   ENQUIRIES: 'pujya_enquiries_v2',
 };

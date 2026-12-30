@@ -959,6 +959,17 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                       </div>
                       <ChevronRight className="w-4 h-4 text-slate-500" />
                     </button>
+
+                    <button
+                      onClick={exportEnquiriesCSV}
+                      className="p-3 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 flex items-center justify-between font-semibold text-[#2F7445] transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <FileText className="w-4 h-4 text-[#2F7445]" />
+                        <span>Export Enquiries CSV</span>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-[#2F7445]" />
+                    </button>
                   </div>
                 </div>
 
@@ -2123,6 +2134,29 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                     Media Library
                   </button>
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-mono uppercase text-slate-700 font-bold mb-1">SEO Title</label>
+                  <input type="text" value={editingBlog.seoTitle || ''} onChange={(e) => setEditingBlog({ ...editingBlog, seoTitle: e.target.value })} placeholder="Custom SEO title" className="w-full px-3 py-2 bg-[#F8FAFB] border border-[#DCE7EB] rounded-xl text-xs text-[#10232B]" />
+                </div>
+                <div>
+                  <label className="block text-xs font-mono uppercase text-slate-700 font-bold mb-1">Status</label>
+                  <select
+                    value={editingBlog.published !== false ? 'published' : 'draft'}
+                    onChange={(e) => setEditingBlog({ ...editingBlog, published: e.target.value === 'published' })}
+                    className="w-full px-3 py-2 bg-[#F8FAFB] border border-[#DCE7EB] rounded-xl text-xs text-[#10232B]"
+                  >
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono uppercase text-slate-700 font-bold mb-1">SEO Meta Description</label>
+                <textarea rows={2} value={editingBlog.seoDescription || ''} onChange={(e) => setEditingBlog({ ...editingBlog, seoDescription: e.target.value })} placeholder="Meta description for search engines" className="w-full px-3 py-2 bg-[#F8FAFB] border border-[#DCE7EB] rounded-xl text-xs text-[#10232B]" />
               </div>
 
               <div className="pt-4 border-t border-[#DCE7EB] flex justify-end gap-3">

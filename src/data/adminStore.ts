@@ -1,4 +1,5 @@
 import { ProjectPhotoItem, ProjectVideoItem } from '../types';
+import { BLOG_POSTS } from './blog';
 
 export interface Product {
   id: string;
@@ -800,57 +801,22 @@ export const DEFAULT_GALLERY: GalleryMedia[] = [
   },
 ];
 
-export const DEFAULT_BLOG: BlogPost[] = [
-  {
-    id: 'blog-1',
-    title: 'Selecting the Right Protected Cultivation Structure for Your Site',
-    slug: 'selecting-the-right-greenhouse-structure',
-    coverImage: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1200&q=80',
-    excerpt: 'A practical guide on evaluating local climate, wind patterns, and crop requirements when choosing between Naturally Ventilated Poly Houses, Shade Net Houses, and Climate Controlled Greenhouses.',
-    content: `Protected cultivation requires selecting the appropriate structural design and cladding materials based on regional temperatures, wind exposure, solar radiation, and target crop economics.
-
-### 1. Land & Water Quality
-Before erecting a polyhouse, conduct comprehensive soil and irrigation water testing. High salinity or heavy clay soil requires raised bed or substrate bag cultivation.
-
-### 2. Structural Galvanization
-Ensure all steel pipes use hot-dip galvanization (minimum 275 gsm zinc coating) to prevent corrosion from humidity and liquid fertilizers.
-
-### 3. Microclimate Ventilation
-For hot Indian plains, top-ridge ventilation combined with 40-mesh anti-insect side netting ensures natural air movement without electrical cooling power.
-
-### 4. Government Subsidies
-Programs under the National Horticulture Board (NHB) and Mission for Integrated Development of Horticulture (MIDH) offer financial assistance for empanelled polyhouse contractors like Pujya Agritech.`,
-    category: 'Protected Cultivation',
-    tags: ['Polyhouse', 'Greenhouse', 'Agriculture', 'Subsidy'],
-    author: 'Pujya Agritech Technical Team',
-    readTime: '5 min read',
-    date: 'February 2026',
-    seoTitle: 'Selecting the Right Greenhouse Structure | Pujya Agritech',
-    seoDescription: 'Guide on selecting Naturally Ventilated Poly Houses, Fan & Pad Greenhouses, and Shade Net Houses based on site climate and crop economics.',
-    published: true,
-  },
-
-  {
-    id: 'blog-3',
-    title: 'Farm Pond Rainwater Harvesting for Year-Round Drip Irrigation',
-    slug: 'water-harvesting-farm-pond-planning',
-    coverImage: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1200&q=80',
-    excerpt: 'How capturing polyhouse roof runoff and storing water in HDPE geo-membrane lined farm ponds provides water security for commercial farms.',
-    content: `Water security is essential for successful commercial protected cultivation. Capturing rainwater runoff from polyhouse roof gutters offers a clean, low-salinity water source ideal for sensitive horticulture crops.
-
-By channeling gutter discharge into an excavated farm pond lined with 500-micron HDPE geo-membrane sheet, growers prevent water loss through soil seepage.
-
-Integrated disc filtration and fertigation pump stations draw from this stored rainwater asset, ensuring reliable drip irrigation even during dry summer months.`,
-    category: 'Water Conservation',
-    tags: ['Rainwater', 'Farm Pond', 'Drip Irrigation'],
-    author: 'Pujya Agritech Technical Team',
-    readTime: '4 min read',
-    date: 'January 2026',
-    seoTitle: 'Farm Pond Rainwater Harvesting | Pujya Agritech',
-    seoDescription: 'How rainwater harvesting and HDPE lined farm ponds provide irrigation security for polyhouse projects.',
-    published: true,
-  },
-];
+export const DEFAULT_BLOG: BlogPost[] = BLOG_POSTS.map((bp) => ({
+  id: bp.id,
+  title: bp.title,
+  slug: bp.slug,
+  coverImage: bp.featuredImage,
+  excerpt: bp.excerpt,
+  content: bp.content,
+  category: bp.category,
+  tags: [bp.category],
+  author: bp.author,
+  readTime: bp.readTime,
+  date: bp.date,
+  seoTitle: bp.seoTitle,
+  seoDescription: bp.seoDescription,
+  published: true,
+}));
 
 export const DEFAULT_ENQUIRIES: Enquiry[] = [
   {

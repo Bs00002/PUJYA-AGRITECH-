@@ -5,6 +5,7 @@ import { WorkflowJourney } from './WorkflowJourney';
 import { CertificationsSection } from './CertificationsSection';
 import { DownloadsSection } from './DownloadsSection';
 import { AEOFAQSection } from './AEOFAQSection';
+import { FeaturedProjectsSection } from './FeaturedProjectsSection';
 
 interface HomeViewProps {
   setActiveTab: (tab: string) => void;
@@ -38,7 +39,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
         }}
       />
 
-      {/* 3. PREMIUM PROJECT WORKFLOW TIMELINE */}
+      {/* 3. FEATURED EXECUTED PROJECTS */}
+      <FeaturedProjectsSection
+        onSelectProject={onSelectProject}
+        onViewAllProjects={() => {
+          setActiveTab('projects');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+
+      {/* 4. PREMIUM PROJECT WORKFLOW TIMELINE */}
       <WorkflowJourney onOpenConsultationModal={onOpenConsultationModal} />
 
       {/* 4. OUR CERTIFICATIONS SECTION */}
