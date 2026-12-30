@@ -300,13 +300,25 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem(STORAGE_KEYS.ENQUIRIES, JSON.stringify(enquiries));
   }, [enquiries]);
 
+const STATIC_ADMIN_USERNAME = 'pujya_root_admin';
+const STATIC_ADMIN_PASS_HASH = 'a53bbf157193f98643a7e75e529be5c11037bd72d9951055a779f305cb2589c5';
+const STATIC_SESSION_KEY = 'pujya_admin_static_session';
+
+async function sha256Hex(input: string): Promise<string> {
+  const bytes = new TextEncoder().encode(input);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
   // Auth Methods - Server Session Validation (only when accessing /admin)
   useEffect(() => {
     if (typeof window === 'undefined' || !window.location.pathname.startsWith('/admin')) {
       return;
     }
     fetch('/api/admin/session')
-      .then((res) => (res.ok ? res.json() : { authenticated: false }))
+      .then((res) => (res.ok ? res.json() : { authenticated: sessionStorage.getItem(STATIC_SESSION_KEY) === 'true' }))
       .then((data) => {
         if (data.authenticated) {
           setIsAdminLoggedIn(true);
@@ -315,7 +327,7 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         }
       })
       .catch(() => {
-        setIsAdminLoggedIn(false);
+        setIsAdminLoggedIn(sessionStorage.getItem(STATIC_SESSION_KEY) === 'true');
       });
   }, []);
 
@@ -326,20 +338,34 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setIsAdminLoggedIn(true);
-        return { success: true, requiresPasswordChange: data.requiresPasswordChange };
+
+      if (res.status !== 404) {
+        const data = await res.json();
+        if (res.ok && data.success) {
+          setIsAdminLoggedIn(true);
+          return { success: true, requiresPasswordChange: data.requiresPasswordChange };
+        }
+        return { success: false, error: data.error || 'Authentication failed' };
       }
-      return { success: false, error: data.error || 'Authentication failed' };
     } catch {
-      return { success: false, error: 'Server authentication error' };
+      // Fall through to static-hosting SHA-256 verification when Node API is unavailable
     }
+
+    const enteredHash = await sha256Hex(password);
+    if (username.trim() === STATIC_ADMIN_USERNAME && enteredHash === STATIC_ADMIN_PASS_HASH) {
+      sessionStorage.setItem(STATIC_SESSION_KEY, 'true');
+      setIsAdminLoggedIn(true);
+      return { success: true, requiresPasswordChange: false };
+    }
+    return { success: false, error: 'Invalid username or password.' };
   };
 
   const logoutAdmin = async () => {
+    sessionStorage.removeItem(STATIC_SESSION_KEY);
     try {
       await fetch('/api/admin/logout', { method: 'POST' });
+    } catch {
+      // Ignore on static hosting
     } finally {
       setIsAdminLoggedIn(false);
     }
