@@ -24,6 +24,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 // server.ts
 var import_express = __toESM(require("express"), 1);
 var import_path = __toESM(require("path"), 1);
+var import_fs = __toESM(require("fs"), 1);
 var import_vite = require("vite");
 var import_genai = require("@google/genai");
 var import_dotenv = __toESM(require("dotenv"), 1);
@@ -329,6 +330,39 @@ app.post("/api/admin/logout", (req, res) => {
 });
 app.get("/api/admin/quotes", requireAdminAuth, (_req, res) => {
   res.json({ success: true, quotes: quoteRequests });
+});
+var CMS_DATA_DIR = import_path.default.join(process.cwd(), "data");
+var CMS_STORE_PATH = import_path.default.join(CMS_DATA_DIR, "cms-store.json");
+function readCmsStore() {
+  try {
+    if (import_fs.default.existsSync(CMS_STORE_PATH)) {
+      const raw = import_fs.default.readFileSync(CMS_STORE_PATH, "utf-8");
+      return JSON.parse(raw);
+    }
+  } catch {
+  }
+  return {};
+}
+function writeCmsStore(payload) {
+  if (!import_fs.default.existsSync(CMS_DATA_DIR)) {
+    import_fs.default.mkdirSync(CMS_DATA_DIR, { recursive: true });
+  }
+  import_fs.default.writeFileSync(CMS_STORE_PATH, JSON.stringify(payload, null, 2), "utf-8");
+}
+app.get("/api/cms", (_req, res) => {
+  const store = readCmsStore();
+  res.json({ success: true, data: store });
+});
+app.put("/api/cms", requireAdminAuth, (req, res) => {
+  try {
+    const current = readCmsStore();
+    const incoming = req.body && typeof req.body === "object" ? req.body : {};
+    const merged = { ...current, ...incoming, updatedAt: (/* @__PURE__ */ new Date()).toISOString() };
+    writeCmsStore(merged);
+    res.json({ success: true, updatedAt: merged.updatedAt });
+  } catch {
+    res.status(500).json({ success: false, error: "Failed to persist CMS store." });
+  }
 });
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {
