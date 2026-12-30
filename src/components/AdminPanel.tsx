@@ -511,7 +511,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
           <div className="pt-4 border-t border-[#DCE7EB] text-center">
             <button
               onClick={onGoToSite}
-              className="text-xs text-slate-500 hover:text-white transition-colors underline inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs text-slate-500 hover:text-[#006B8F] transition-colors underline inline-flex items-center gap-1 cursor-pointer"
             >
               <span>← Return to Public Website</span>
             </button>
@@ -1245,7 +1245,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                     <div className="pt-3 border-t border-[#E2ECEF] flex items-center justify-between text-xs">
                       <span className="text-[11px] text-slate-500 font-mono">Completed: {proj.completionDate}</span>
                       <div className="flex items-center gap-2">
-                        <button onClick={() => handleOpenProjectEdit(proj)} className="px-3 py-1.5 bg-[#E6F1F4] hover:bg-[#006B8F] text-white rounded text-xs font-semibold cursor-pointer">
+                        <button onClick={() => handleOpenProjectEdit(proj)} className="px-3 py-1.5 bg-[#E6F1F4] hover:bg-[#006B8F] text-[#006B8F] hover:text-white rounded text-xs font-semibold cursor-pointer transition-colors">
                           Edit
                         </button>
                         <button onClick={() => setDeleteConfirm({ type: 'project', id: proj.id, title: proj.name })} className="px-2.5 py-1.5 bg-red-50/50 hover:bg-red-800 text-red-700 rounded cursor-pointer">
@@ -1313,7 +1313,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                       </button>
 
                       <div className="flex items-center gap-1.5">
-                        <button onClick={() => handleOpenGalleryEdit(item)} className="p-1.5 bg-[#E6F1F4] hover:bg-[#006B8F] text-white rounded cursor-pointer">
+                        <button onClick={() => handleOpenGalleryEdit(item)} className="p-1.5 bg-[#E6F1F4] hover:bg-[#006B8F] text-[#006B8F] hover:text-white rounded cursor-pointer transition-colors">
                           <Edit className="w-3.5 h-3.5" />
                         </button>
                         <button onClick={() => setDeleteConfirm({ type: 'gallery', id: item.id, title: item.title })} className="p-1.5 bg-red-50/50 hover:bg-red-800 text-red-700 rounded cursor-pointer">
@@ -1385,10 +1385,10 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                         </td>
                         <td className="py-3.5 px-4 text-right">
                           <div className="flex items-center justify-end gap-2">
-                            <button onClick={() => setPreviewItem({ type: 'blog', data: post })} className="p-1.5 bg-[#E6F1F4] hover:bg-[#006B8F] text-white rounded">
+                            <button onClick={() => setPreviewItem({ type: 'blog', data: post })} className="p-1.5 bg-[#E6F1F4] hover:bg-[#006B8F] text-[#006B8F] hover:text-white rounded transition-colors cursor-pointer">
                               <Globe className="w-3.5 h-3.5" />
                             </button>
-                            <button onClick={() => handleOpenBlogEdit(post)} className="p-1.5 bg-[#E6F1F4] hover:bg-[#006B8F] text-white rounded">
+                            <button onClick={() => handleOpenBlogEdit(post)} className="p-1.5 bg-[#E6F1F4] hover:bg-[#006B8F] text-[#006B8F] hover:text-white rounded transition-colors cursor-pointer">
                               <Edit className="w-3.5 h-3.5" />
                             </button>
                             <button onClick={() => setDeleteConfirm({ type: 'blog', id: post.id, title: post.title })} className="p-1.5 bg-red-50/50 hover:bg-red-800 text-red-700 rounded">
@@ -1772,7 +1772,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
               <h3 className="text-lg font-black text-[#10232B]">
                 {editingProduct.id ? 'Edit Product' : 'Add New Product'}
               </h3>
-              <button onClick={() => setEditingProduct(null)} className="text-slate-500 hover:text-white">
+              <button onClick={() => setEditingProduct(null)} className="text-slate-500 hover:text-[#10232B] cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -1975,7 +1975,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
           <div className="bg-white border border-[#DCE7EB] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 shadow-2xl animate-fade-in my-8">
             <div className="flex items-center justify-between border-b border-[#DCE7EB] pb-4">
               <h3 className="text-lg font-black text-[#10232B]">{editingProject.id ? 'Edit Project' : 'Add New Project'}</h3>
-              <button onClick={() => setEditingProject(null)} className="text-slate-500 hover:text-white"><X className="w-5 h-5" /></button>
+              <button onClick={() => setEditingProject(null)} className="text-slate-500 hover:text-[#10232B] cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
 
             <form onSubmit={handleSaveProject} className="space-y-4">
@@ -2056,7 +2056,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
           <div className="bg-white border border-[#DCE7EB] rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl animate-fade-in">
             <div className="flex items-center justify-between border-b border-[#DCE7EB] pb-3">
               <h3 className="text-base font-black text-[#10232B]">{editingGallery.id ? 'Edit Media Item' : 'Upload Media Item'}</h3>
-              <button onClick={() => setEditingGallery(null)} className="text-slate-500 hover:text-white"><X className="w-5 h-5" /></button>
+              <button onClick={() => setEditingGallery(null)} className="text-slate-500 hover:text-[#10232B] cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
 
             <form onSubmit={handleSaveGallery} className="space-y-4">
@@ -2107,7 +2107,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
           <div className="bg-white border border-[#DCE7EB] rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-2xl animate-fade-in my-8">
             <div className="flex items-center justify-between border-b border-[#DCE7EB] pb-3">
               <h3 className="text-lg font-black text-[#10232B]">{editingBlog.id ? 'Edit Article' : 'Write New Article'}</h3>
-              <button onClick={() => setEditingBlog(null)} className="text-slate-500 hover:text-white"><X className="w-5 h-5" /></button>
+              <button onClick={() => setEditingBlog(null)} className="text-slate-500 hover:text-[#10232B] cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
 
             <form onSubmit={handleSaveBlog} className="space-y-4">
@@ -2202,7 +2202,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
           <div className="bg-white border border-[#DCE7EB] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl text-xs">
             <div className="flex items-center justify-between border-b border-[#DCE7EB] pb-3">
               <h3 className="text-sm font-black text-[#10232B]">Customer Enquiry Details</h3>
-              <button onClick={() => setViewingEnquiry(null)} className="text-slate-500 hover:text-white"><X className="w-4 h-4" /></button>
+              <button onClick={() => setViewingEnquiry(null)} className="text-slate-500 hover:text-[#10232B] cursor-pointer"><X className="w-4 h-4" /></button>
             </div>
             <div className="space-y-2 text-slate-700">
               <p><strong className="text-[#10232B]">Customer Name:</strong> {viewingEnquiry.name}</p>
@@ -2281,7 +2281,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
           <div className="bg-white border border-[#DCE7EB] rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#DCE7EB] pb-3">
               <h3 className="text-sm font-black text-[#10232B] uppercase tracking-wider">Select Photo from Media Library</h3>
-              <button onClick={() => setMediaPickerTarget(null)} className="text-slate-500 hover:text-white cursor-pointer"><X className="w-5 h-5" /></button>
+              <button onClick={() => setMediaPickerTarget(null)} className="text-slate-500 hover:text-[#10232B] cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 overflow-y-auto pr-1">
               {gallery.filter((g) => g.type === 'photo').map((item) => (
