@@ -255,6 +255,9 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                       <img
                         src={proj.imageUrl || `/gallery/site-gallery-${(idx % 7) + 1}.jpg`}
                         alt={`${proj.title} protected cultivation project in ${proj.location}`}
+                        width={640}
+                        height={384}
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
                         loading="lazy"
                         onError={(e) => {
@@ -265,15 +268,30 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                     </div>
 
                     {/* Card Body */}
-                    <div className="p-5 space-y-2">
+                    <div className="p-5 space-y-2.5">
                       <div className="text-xs font-mono font-semibold text-[#006B8F] uppercase tracking-wider flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5 text-[#006B8F]" />
                         <span>{proj.location}</span>
                       </div>
 
-                      <h3 className="text-xl font-bold text-[#10232B] group-hover:text-[#006B8F] transition-colors leading-snug">
+                      <h2 className="text-xl font-bold text-[#10232B] group-hover:text-[#006B8F] transition-colors leading-snug">
                         {proj.title}
-                      </h3>
+                      </h2>
+
+                      {(proj.structure || proj.areaSize || proj.crop) && (
+                        <div className="flex flex-wrap gap-1.5 pt-0.5">
+                          {proj.structure && (
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#E6F1F4] text-[#006B8F] border border-[#CBE0E6]">
+                              {proj.structure}
+                            </span>
+                          )}
+                          {proj.areaSize && (
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-[#2F7445] border border-emerald-200">
+                              {proj.areaSize}
+                            </span>
+                          )}
+                        </div>
+                      )}
 
                       <p className="text-sm text-gray-600 leading-relaxed font-normal line-clamp-2">
                         {proj.overview}

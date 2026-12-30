@@ -121,6 +121,35 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [enquiryNotesDraft, setEnquiryNotesDraft] = useState('');
   const [mediaPickerTarget, setMediaPickerTarget] = useState<'product' | 'project' | 'blog' | 'certificate' | null>(null);
+  const [productPage, setProductPage] = useState(1);
+  const PRODUCTS_PER_PAGE = 10;
+
+  const exportEnquiriesCSV = () => {
+    const headers = ['Date', 'Name', 'Company', 'Mobile', 'Email', 'Location', 'Requirement', 'Status', 'Message', 'Internal Notes'];
+    const rows = enquiries.map((e) => [
+      e.date,
+      e.name,
+      e.company || '',
+      e.mobile,
+      e.email || '',
+      e.city || e.location || '',
+      e.source || e.interestedProduct || '',
+      e.status,
+      (e.message || '').replace(/\r?\n/g, ' '),
+      (e.internalNotes || '').replace(/\r?\n/g, ' '),
+    ]);
+    const csv = [headers, ...rows]
+      .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `pujya-agritech-enquiries-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showSaveSuccess('Exported enquiries to CSV!');
+  };
 
   // Modals & Editing States
   const [editingProduct, setEditingProduct] = useState<Partial<Product> | null>(null);
@@ -997,13 +1026,13 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                     type="text"
                     placeholder="Search products by name, model or description..."
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={(e) => { setSearchQuery(e.target.value); setProductPage(1); }}
                     className="w-full pl-9 pr-4 py-2 bg-[#F8FAFB] border border-[#DCE7EB] rounded-lg text-xs text-[#10232B] placeholder-slate-500 focus:outline-none focus:border-[#006B8F]"
                   />
                 </div>
                 <select
                   value={categoryFilter}
-                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  onChange={(e) => { setCategoryFilter(e.target.value); setProductPage(1); }}
                   className="px-3 py-2 bg-[#F8FAFB] border border-[#DCE7EB] rounded-lg text-xs text-slate-700 focus:outline-none focus:border-[#006B8F]"
                 >
                   <option value="all">All Categories</option>
@@ -1045,6 +1074,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                             const matchCat = categoryFilter === 'all' || p.category === categoryFilter;
                             return matchQuery && matchCat;
                           })
+                          .slice((productPage - 1) * PRODUCTS_PER_PAGE, productPage * PRODUCTS_PER_PAGE)
                           .map((prod) => (
                             <tr key={prod.id} className="hover:bg-[#F2F8FA] transition-colors">
                               <td className="py-3.5 px-4">
@@ -1072,8 +1102,8 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                                   }}
                                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${
                                     prod.published !== false
-                                      ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/30'
-                                      : 'bg-amber-950/80 text-amber-300 border border-amber-500/30'
+                                      ? 'bg-emerald-50 text-[#2F7445] border border-emerald-200'
+                                      : 'bg-amber-50 text-amber-700 border border-amber-200'
                                   }`}
                                 >
                                   {prod.published !== false ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
@@ -1120,6 +1150,38 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                       </tbody>
                     </table>
                   </div>
+                  {(() => {
+                    const filteredCount = products.filter((p) => {
+                      const matchQuery = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.shortDesc?.toLowerCase().includes(searchQuery.toLowerCase());
+                      const matchCat = categoryFilter === 'all' || p.category === categoryFilter;
+                      return matchQuery && matchCat;
+                    }).length;
+                    const totalPages = Math.max(1, Math.ceil(filteredCount / PRODUCTS_PER_PAGE));
+                    return (
+                      <div className="px-4 py-3 bg-[#F8FAFB] border-t border-[#DCE7EB] flex items-center justify-between text-xs text-slate-600">
+                        <span className="font-mono">Showing {Math.min(filteredCount, (productPage - 1) * PRODUCTS_PER_PAGE + 1)}–{Math.min(filteredCount, productPage * PRODUCTS_PER_PAGE)} of {filteredCount} products</span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            disabled={productPage <= 1}
+                            onClick={() => setProductPage((p) => Math.max(1, p - 1))}
+                            className="px-3 py-1 rounded-lg bg-white border border-[#DCE7EB] text-slate-700 disabled:opacity-40 cursor-pointer hover:bg-[#E6F1F4]"
+                          >
+                            Previous
+                          </button>
+                          <span className="font-mono font-bold text-[#006B8F]">Page {productPage} / {totalPages}</span>
+                          <button
+                            type="button"
+                            disabled={productPage >= totalPages}
+                            onClick={() => setProductPage((p) => Math.min(totalPages, p + 1))}
+                            className="px-3 py-1 rounded-lg bg-white border border-[#DCE7EB] text-slate-700 disabled:opacity-40 cursor-pointer hover:bg-[#E6F1F4]"
+                          >
+                            Next
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
             </div>
@@ -1152,7 +1214,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                       <div className="relative h-44 rounded-lg overflow-hidden border border-[#DCE7EB]">
                         <img src={proj.imageUrl} alt={proj.name} className="w-full h-full object-cover" />
                         <div className="absolute top-2 right-2 flex items-center gap-1.5">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${proj.published !== false ? 'bg-emerald-950/90 text-emerald-300 border border-emerald-500/30' : 'bg-amber-950/90 text-amber-300'}`}>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${proj.published !== false ? 'bg-emerald-50 text-[#2F7445] border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}>
                             {proj.published !== false ? 'Published' : 'Draft'}
                           </span>
                         </div>
@@ -1234,7 +1296,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                           updateGalleryItem(item.id, { published: !item.published });
                           showSaveSuccess(`Toggled status for "${item.title}"`);
                         }}
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded ${item.published !== false ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'}`}
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded ${item.published !== false ? 'bg-emerald-50 text-[#2F7445] border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}
                       >
                         {item.published !== false ? 'Published' : 'Draft'}
                       </button>
@@ -1305,7 +1367,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                               updateBlogPost(post.id, { published: !post.published });
                               showSaveSuccess(`Toggled status for "${post.title}"`);
                             }}
-                            className={`px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer ${post.published !== false ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'}`}
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer ${post.published !== false ? 'bg-emerald-50 text-[#2F7445] border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}`}
                           >
                             {post.published !== false ? 'Published' : 'Draft'}
                           </button>
@@ -1500,11 +1562,19 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
           {/* ========================================================================= */}
           {activeTab === 'enquiries' && (
             <div className="space-y-6 animate-fade-in max-w-6xl">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h1 className="text-2xl font-black text-[#10232B] tracking-tight">Customer Enquiries & Lead Hub</h1>
+                  <h1 className="text-2xl font-black text-[#10232B] tracking-tight">Customer Enquiries &amp; Lead Hub</h1>
                   <p className="text-xs text-slate-500 mt-1">Live inquiries submitted through the website consultation form.</p>
                 </div>
+                <button
+                  type="button"
+                  onClick={exportEnquiriesCSV}
+                  className="px-4 py-2 bg-[#2F7445] hover:bg-[#245C36] text-white text-xs font-bold rounded-xl flex items-center gap-2 transition-colors shadow-sm cursor-pointer shrink-0"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Export Enquiries CSV</span>
+                </button>
               </div>
 
               {/* Search & Status Filter */}
@@ -2193,7 +2263,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                   }}
                   className="bg-[#F8FAFB] border border-[#DCE7EB] hover:border-[#38BDF8] rounded-xl overflow-hidden text-left group cursor-pointer transition-all"
                 >
-                  <div className="aspect-[4/3] bg-slate-900 overflow-hidden">
+                  <div className="aspect-[4/3] bg-[#F4F8F9] overflow-hidden">
                     <img src={item.url} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" loading="lazy" />
                   </div>
                   <p className="p-2 text-[11px] font-semibold text-slate-800 truncate">{item.title}</p>
