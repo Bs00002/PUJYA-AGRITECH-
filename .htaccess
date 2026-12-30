@@ -48,7 +48,7 @@ ErrorDocument 404 /404.html
   # AI & Agent Discovery HTTP Link headers and Vary: Accept
   <FilesMatch "^(index\.html)?$">
     Header always set Vary "Accept"
-    Header always set Link "</sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\", </llms-full.txt>; rel=\"alternate\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"mcp-server\"; type=\"application/json\""
+    Header always set Link '</sitemap.xml>; rel="sitemap"; type="application/xml", </llms.txt>; rel="alternate"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </.well-known/mcp/server-card.json>; rel="mcp-server"; type="application/json"'
   </FilesMatch>
 </IfModule>
 
