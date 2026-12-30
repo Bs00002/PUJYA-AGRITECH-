@@ -80,17 +80,17 @@ const adminLoginLimiter = rateLimit({
 });
 
 // 3. SECURE ADMIN CREDENTIAL STORAGE (Bcrypt Hashed)
-const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "pujya_root_admin";
-// Initial Password Hash for "PjA!9vQ#7mL2@xR8$K4z!N6cT" (12 rounds)
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "admin";
+// Initial Password Hash (12 rounds)
 let currentAdminPasswordHash =
   process.env.ADMIN_PASSWORD_HASH ||
-  bcrypt.hashSync("PjA!9vQ#7mL2@xR8$K4z!N6cT", 12);
+  bcrypt.hashSync("adminpujya123@", 12);
 
 // Session Store (In-Memory Server Session Tokens)
 const activeAdminSessions = new Map<string, { username: string; createdAt: number; requiresPasswordChange: boolean }>();
 
 // Password change enforcement state
-let forcePasswordChange = true;
+let forcePasswordChange = false;
 
 // Utility: Input Sanitization Helper
 function sanitizeInput(input: any): string {

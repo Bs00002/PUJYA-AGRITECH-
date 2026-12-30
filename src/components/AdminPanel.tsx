@@ -101,7 +101,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
     | 'settings'
   >('dashboard');
 
-  const [usernameInput, setUsernameInput] = useState('pujya_root_admin');
+  const [usernameInput, setUsernameInput] = useState('admin');
   const [passwordInput, setPasswordInput] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
   const [requiresPasswordChangeModal, setRequiresPasswordChangeModal] = useState(false);

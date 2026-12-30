@@ -300,8 +300,8 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem(STORAGE_KEYS.ENQUIRIES, JSON.stringify(enquiries));
   }, [enquiries]);
 
-const STATIC_ADMIN_USERNAME = 'pujya_root_admin';
-const STATIC_ADMIN_PASS_HASH = 'a53bbf157193f98643a7e75e529be5c11037bd72d9951055a779f305cb2589c5';
+const STATIC_ADMIN_USERNAME = 'admin';
+const STATIC_ADMIN_PASS_HASH = 'b652f1bfb5b1cc508cc4d7e2a111489277702695772d72d22b83d54c012f6515';
 const STATIC_SESSION_KEY = 'pujya_admin_static_session';
 
 async function sha256Hex(input: string): Promise<string> {
@@ -331,7 +331,7 @@ async function sha256Hex(input: string): Promise<string> {
       });
   }, []);
 
-  const loginAdmin = async (password: string, username = 'pujya_root_admin'): Promise<{ success: boolean; requiresPasswordChange?: boolean; error?: string }> => {
+  const loginAdmin = async (password: string, username = 'admin'): Promise<{ success: boolean; requiresPasswordChange?: boolean; error?: string }> => {
     try {
       const res = await fetch('/api/admin/login', {
         method: 'POST',
