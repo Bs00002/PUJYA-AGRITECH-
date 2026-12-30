@@ -29,6 +29,8 @@ import {
   X,
   ExternalLink,
   ChevronRight,
+  ChevronLeft,
+  Menu,
   AlertTriangle,
   Layers,
   Sparkles,
@@ -84,6 +86,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
     enquiries,
     addEnquiry,
     updateEnquiryStatus,
+    updateEnquiryNotes,
     deleteEnquiry,
     resetToDefaults,
   } = useAdmin();
@@ -114,6 +117,10 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [enquiryStatusFilter, setEnquiryStatusFilter] = useState('all');
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [enquiryNotesDraft, setEnquiryNotesDraft] = useState('');
+  const [mediaPickerTarget, setMediaPickerTarget] = useState<'product' | 'project' | 'blog' | 'certificate' | null>(null);
 
   // Modals & Editing States
   const [editingProduct, setEditingProduct] = useState<Partial<Product> | null>(null);
@@ -565,47 +572,101 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
       )}
 
       {/* Admin Top Header Bar */}
-      <header className="bg-[#071015] border-b border-[#1A3343] px-4 sm:px-8 py-3.5 flex items-center justify-between sticky top-0 z-40">
+      <header className="bg-[#071015]/95 backdrop-blur-md border-b border-[#1A3343] px-4 sm:px-8 py-3 flex items-center justify-between sticky top-0 z-40">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#08779A]/20 border border-[#08779A]/50 rounded-xl flex items-center justify-center text-[#08779A] font-black text-lg shadow-sm">
-            P
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileSidebarOpen(true)}
+            aria-label="Open navigation menu"
+            className="lg:hidden p-2 rounded-lg bg-[#122733] text-slate-200 border border-[#1E3E52] hover:bg-[#1A3748] cursor-pointer"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+          <img src="/logo.png" alt="Pujya Agritech" width={36} height={36} className="w-9 h-9 rounded-xl bg-white p-1 object-contain border border-[#1E3A4B] shrink-0" />
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-black tracking-tight text-white uppercase">PUJYA AGRITECH ADMIN</h2>
-              <span className="bg-[#08779A]/20 text-[#08779A] border border-[#08779A]/40 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded">
-                LIVE CMS
+              <h2 className="text-sm font-black tracking-tight text-white uppercase">PUJYA AGRITECH CMS</h2>
+              <span className="hidden sm:inline-block bg-[#08779A]/20 text-[#38BDF8] border border-[#08779A]/40 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded">
+                ENTERPRISE
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 font-mono">Content Management & Enquiry Hub</p>
+            <p className="text-[10px] text-slate-400 font-mono hidden sm:block">Protected Cultivation Content &amp; Lead Management</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 relative">
           <button
             onClick={onGoToSite}
-            className="px-3.5 py-1.5 bg-[#122733] hover:bg-[#1A3748] text-slate-200 text-xs font-semibold rounded-lg border border-[#1E3E52] flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 bg-[#122733] hover:bg-[#1A3748] text-slate-200 text-xs font-semibold rounded-lg border border-[#1E3E52] flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-[#08779A]" />
-            <span>View Public Website</span>
+            <Globe className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <span className="hidden sm:inline">View Public Site</span>
           </button>
-          <button
-            onClick={logoutAdmin}
-            className="px-3.5 py-1.5 bg-red-950/40 hover:bg-red-900/60 text-red-200 text-xs font-semibold rounded-lg border border-red-900/40 flex items-center gap-1.5 transition-colors cursor-pointer"
-          >
-            <LogOut className="w-3.5 h-3.5 text-red-400" />
-            <span>Logout</span>
-          </button>
+
+          {/* User Profile & Account Menu */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setProfileMenuOpen((v) => !v)}
+              className="px-3 py-1.5 bg-[#11222C] hover:bg-[#172D3A] border border-[#1E3A4B] rounded-lg flex items-center gap-2 text-xs text-white cursor-pointer"
+            >
+              <div className="w-6 h-6 rounded-full bg-[#08779A] text-white font-bold flex items-center justify-center text-[11px]">
+                A
+              </div>
+              <span className="hidden md:inline font-semibold">admin</span>
+            </button>
+
+            {profileMenuOpen && (
+              <div className="absolute right-0 mt-2 w-56 bg-[#11222C] border border-[#1E3A4B] rounded-xl shadow-2xl p-2 z-50 text-xs space-y-1">
+                <div className="px-3 py-2 border-b border-[#1A3343]">
+                  <p className="font-bold text-white">Pujya Agritech Admin</p>
+                  <p className="text-[10px] font-mono text-[#38BDF8]">Role: Super Administrator</p>
+                </div>
+                <button
+                  onClick={() => { setProfileMenuOpen(false); setActiveTab('settings'); }}
+                  className="w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:bg-[#172D3A] hover:text-white flex items-center gap-2 cursor-pointer"
+                >
+                  <Settings className="w-3.5 h-3.5 text-[#08779A]" />
+                  <span>Global Settings</span>
+                </button>
+                <button
+                  onClick={() => { setProfileMenuOpen(false); logoutAdmin(); }}
+                  className="w-full text-left px-3 py-2 rounded-lg text-red-300 hover:bg-red-950/60 flex items-center gap-2 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5 text-red-400" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
       {/* Main Layout Container */}
-      <div className="flex flex-1 min-h-[calc(100vh-61px)]">
+      <div className="flex flex-1 min-h-[calc(100vh-61px)] relative">
+        {/* Mobile Drawer Backdrop */}
+        {mobileSidebarOpen && (
+          <div
+            onClick={() => setMobileSidebarOpen(false)}
+            className="fixed inset-0 bg-black/70 z-40 lg:hidden"
+          />
+        )}
+
         {/* Sidebar */}
-        <aside className="w-64 bg-[#071015] border-r border-[#1A3343] p-4 flex flex-col justify-between shrink-0">
+        <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#071015] border-r border-[#1A3343] p-4 flex flex-col justify-between shrink-0 transform transition-transform duration-200 lg:static lg:translate-x-0 ${mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
           <div className="space-y-1">
-            <div className="px-3 py-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#08779A]">
-              SYSTEM MODULES
+            <div className="px-3 py-2 flex items-center justify-between">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#08779A]">
+                SYSTEM MODULES
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileSidebarOpen(false)}
+                aria-label="Close navigation menu"
+                className="lg:hidden p-1 text-slate-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             <nav className="space-y-1">
@@ -626,7 +687,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                 return (
                   <button
                     key={item.id}
-                    onClick={() => setActiveTab(item.id as any)}
+                    onClick={() => { setActiveTab(item.id as any); setMobileSidebarOpen(false); }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[#08779A] text-white shadow-md'
@@ -685,59 +746,136 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                 <p className="text-xs text-slate-400 mt-1">Live metrics and real-time statistics across all content modules.</p>
               </div>
 
-              {/* Stats Cards Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-[#11222C] border border-[#1E3A4B] p-5 rounded-xl space-y-2">
+              {/* Stats Cards Row (6 Live Modules) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+                <div className="bg-[#11222C] border border-[#1E3A4B] p-4 rounded-xl space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#08779A] font-bold">PRODUCTS</span>
-                    <Package className="w-5 h-5 text-[#08779A]" />
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#38BDF8] font-bold">PRODUCTS</span>
+                    <Package className="w-4 h-4 text-[#08779A]" />
                   </div>
-                  <div className="text-3xl font-black text-white">{products.length}</div>
-                  <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
-                    <span className="text-emerald-400 font-bold">{pubProducts.length} Published</span>
-                    <span>•</span>
-                    <span>{draftProducts.length} Drafts</span>
+                  <div className="text-2xl font-black text-white">{products.length}</div>
+                  <div className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-emerald-400 font-bold">{pubProducts.length}</span> Published
                   </div>
                 </div>
 
-                <div className="bg-[#11222C] border border-[#1E3A4B] p-5 rounded-xl space-y-2">
+                <div className="bg-[#11222C] border border-[#1E3A4B] p-4 rounded-xl space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#08779A] font-bold">PROJECTS</span>
-                    <FolderGit2 className="w-5 h-5 text-[#08779A]" />
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#38BDF8] font-bold">PROJECTS</span>
+                    <FolderGit2 className="w-4 h-4 text-[#08779A]" />
                   </div>
-                  <div className="text-3xl font-black text-white">{projects.length}</div>
-                  <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
-                    <span className="text-emerald-400 font-bold">{pubProjects.length} Published</span>
-                    <span>•</span>
-                    <span>{draftProjects.length} Drafts</span>
+                  <div className="text-2xl font-black text-white">{projects.length}</div>
+                  <div className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-emerald-400 font-bold">{pubProjects.length}</span> Published
                   </div>
                 </div>
 
-                <div className="bg-[#11222C] border border-[#1E3A4B] p-5 rounded-xl space-y-2">
+                <div className="bg-[#11222C] border border-[#1E3A4B] p-4 rounded-xl space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#08779A] font-bold">MEDIA GALLERY</span>
-                    <ImageIcon className="w-5 h-5 text-[#08779A]" />
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#38BDF8] font-bold">MEDIA FILES</span>
+                    <ImageIcon className="w-4 h-4 text-[#08779A]" />
                   </div>
-                  <div className="text-3xl font-black text-white">{gallery.length}</div>
-                  <div className="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
-                    <span>{gallery.filter(g => g.type === 'photo').length} Photos</span>
-                    <span>•</span>
-                    <span>{gallery.filter(g => g.type === 'video').length} Videos</span>
+                  <div className="text-2xl font-black text-white">{gallery.length}</div>
+                  <div className="text-[11px] text-slate-400 font-mono">
+                    {gallery.filter(g => g.type === 'photo').length} Photos • {gallery.filter(g => g.type === 'video').length} Videos
                   </div>
                 </div>
 
-                <div className="bg-[#11222C] border border-[#1E3A4B] p-5 rounded-xl space-y-2">
+                <div className="bg-[#11222C] border border-[#1E3A4B] p-4 rounded-xl space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#08779A] font-bold">ENQUIRIES</span>
-                    <Mail className="w-5 h-5 text-[#08779A]" />
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#38BDF8] font-bold">BLOG</span>
+                    <FileText className="w-4 h-4 text-[#08779A]" />
                   </div>
-                  <div className="text-3xl font-black text-white">{enquiries.length}</div>
-                  <div className="flex items-center gap-2 text-[11px] font-mono">
+                  <div className="text-2xl font-black text-white">{blog.length}</div>
+                  <div className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-emerald-400 font-bold">{blog.filter(b => b.published !== false).length}</span> Published
+                  </div>
+                </div>
+
+                <div className="bg-[#11222C] border border-[#1E3A4B] p-4 rounded-xl space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#38BDF8] font-bold">CERTIFICATES</span>
+                    <Award className="w-4 h-4 text-[#08779A]" />
+                  </div>
+                  <div className="text-2xl font-black text-white">{certificates.length}</div>
+                  <div className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-emerald-400 font-bold">{certificates.filter(c => c.published !== false).length}</span> Active
+                  </div>
+                </div>
+
+                <div className="bg-[#11222C] border border-[#1E3A4B] p-4 rounded-xl space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#38BDF8] font-bold">ENQUIRIES</span>
+                    <Mail className="w-4 h-4 text-[#08779A]" />
+                  </div>
+                  <div className="text-2xl font-black text-white">{enquiries.length}</div>
+                  <div className="text-[11px] font-mono">
                     {newEnquiries.length > 0 ? (
-                      <span className="text-emerald-400 font-bold animate-pulse">{newEnquiries.length} New Pending</span>
+                      <span className="text-emerald-400 font-bold">{newEnquiries.length} New</span>
                     ) : (
                       <span className="text-slate-400">All Responded</span>
                     )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Real Data Analytics Row (Computed from Live Store) */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="lg:col-span-6 bg-[#11222C] border border-[#1E3A4B] rounded-xl p-5 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#38BDF8]">ENQUIRY PIPELINE STATISTICS</h3>
+                    <span className="text-[10px] font-mono text-slate-400">Total: {enquiries.length}</span>
+                  </div>
+                  <div className="space-y-3">
+                    {(['New', 'Contacted', 'In Progress', 'Converted', 'Closed'] as const).map((status) => {
+                      const count = enquiries.filter((e) => e.status === status).length;
+                      const pct = enquiries.length > 0 ? Math.round((count / enquiries.length) * 100) : 0;
+                      return (
+                        <div key={status} className="space-y-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-slate-300 font-medium">{status}</span>
+                            <span className="font-mono text-slate-400">{count} ({pct}%)</span>
+                          </div>
+                          <div className="h-2 bg-[#0A161D] rounded-full overflow-hidden border border-[#1A3343]">
+                            <div
+                              className={`h-full rounded-full transition-all duration-500 ${
+                                status === 'New' ? 'bg-emerald-400' : status === 'Converted' ? 'bg-[#38BDF8]' : 'bg-[#08779A]'
+                              }`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 bg-[#11222C] border border-[#1E3A4B] rounded-xl p-5 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#38BDF8]">CMS CONTENT HEALTH</h3>
+                    <span className="text-[10px] font-mono text-emerald-400">Live Sync Active</span>
+                  </div>
+                  <div className="space-y-3">
+                    {[
+                      { label: 'Products Catalogue', total: products.length, pub: pubProducts.length },
+                      { label: 'Executed Projects', total: projects.length, pub: pubProjects.length },
+                      { label: 'Media Gallery', total: gallery.length, pub: gallery.filter(g => g.published !== false).length },
+                      { label: 'Blog Articles', total: blog.length, pub: blog.filter(b => b.published !== false).length },
+                      { label: 'Certificates', total: certificates.length, pub: certificates.filter(c => c.published !== false).length },
+                    ].map((row) => {
+                      const pct = row.total > 0 ? Math.round((row.pub / row.total) * 100) : 0;
+                      return (
+                        <div key={row.label} className="space-y-1">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-slate-300 font-medium">{row.label}</span>
+                            <span className="font-mono text-slate-400">{row.pub}/{row.total} Published</span>
+                          </div>
+                          <div className="h-2 bg-[#0A161D] rounded-full overflow-hidden border border-[#1A3343]">
+                            <div className="h-full bg-emerald-500 rounded-full transition-all duration-500" style={{ width: `${pct}%` }} />
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -1368,23 +1506,36 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                 </div>
               </div>
 
-              {/* Status Filter */}
-              <div className="flex gap-2">
-                {['all', 'New', 'Contacted', 'In Progress', 'Converted', 'Closed'].map((status) => (
-                  <button
-                    key={status}
-                    onClick={() => setEnquiryStatusFilter(status)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase font-bold transition-all cursor-pointer ${
-                      enquiryStatusFilter === status ? 'bg-[#08779A] text-white' : 'bg-[#11222C] text-slate-400 border border-[#1E3A4B]'
-                    }`}
-                  >
-                    {status}
-                  </button>
-                ))}
+              {/* Search & Status Filter */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div className="relative flex-1 max-w-md">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <input
+                    type="text"
+                    placeholder="Search enquiries by name, phone, city, or requirement..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-9 pr-4 py-2 bg-[#11222C] border border-[#1E3A4B] rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#08779A]"
+                  />
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {['all', 'New', 'Contacted', 'In Progress', 'Converted', 'Closed'].map((status) => (
+                    <button
+                      key={status}
+                      onClick={() => setEnquiryStatusFilter(status)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-mono uppercase font-bold transition-all cursor-pointer ${
+                        enquiryStatusFilter === status ? 'bg-[#08779A] text-white' : 'bg-[#11222C] text-slate-400 border border-[#1E3A4B]'
+                      }`}
+                    >
+                      {status}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* Enquiries Table */}
               <div className="bg-[#11222C] border border-[#1E3A4B] rounded-xl overflow-hidden shadow-xl">
+                <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#0A161D] text-slate-400 font-mono text-[10px] uppercase border-b border-[#1E3A4B]">
                     <tr>
@@ -1401,6 +1552,11 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                   <tbody className="divide-y divide-[#1A3343] text-slate-300">
                     {enquiries
                       .filter((e) => enquiryStatusFilter === 'all' || e.status === enquiryStatusFilter)
+                      .filter((e) => {
+                        const q = searchQuery.trim().toLowerCase();
+                        if (!q) return true;
+                        return `${e.name} ${e.mobile} ${e.company || ''} ${e.city || e.location || ''} ${e.interestedProduct} ${e.source || ''}`.toLowerCase().includes(q);
+                      })
                       .map((enq) => (
                         <tr key={enq.id} className="hover:bg-[#142935] transition-colors">
                           <td className="py-3.5 px-4 font-mono text-slate-400">{enq.date}</td>
@@ -1431,10 +1587,10 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                           </td>
                           <td className="py-3.5 px-4 text-right">
                             <div className="flex items-center justify-end gap-2">
-                              <button onClick={() => setViewingEnquiry(enq)} className="px-3 py-1 bg-[#08779A] text-white rounded text-xs font-bold">
+                              <button onClick={() => { setViewingEnquiry(enq); setEnquiryNotesDraft(enq.internalNotes || ''); }} className="px-3 py-1 bg-[#08779A] text-white rounded text-xs font-bold cursor-pointer">
                                 View
                               </button>
-                              <button onClick={() => setDeleteConfirm({ type: 'enquiry', id: enq.id, title: `Enquiry from ${enq.name}` })} className="p-1 bg-red-950 text-red-300 rounded">
+                              <button onClick={() => setDeleteConfirm({ type: 'enquiry', id: enq.id, title: `Enquiry from ${enq.name}` })} className="p-1 bg-red-950 text-red-300 rounded cursor-pointer">
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             </div>
@@ -1443,6 +1599,7 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                       ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             </div>
           )}
@@ -1464,6 +1621,36 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                     type="text"
                     value={siteSettings.companyName || ''}
                     onChange={(e) => updateSiteSettings({ ...siteSettings, companyName: e.target.value })}
+                    className="w-full px-4 py-2.5 bg-[#0A161D] border border-[#1E3A4B] rounded-xl text-xs text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono uppercase text-slate-300 font-bold mb-1">Default Homepage SEO Title</label>
+                  <input
+                    type="text"
+                    value={siteSettings.seoTitle || ''}
+                    onChange={(e) => updateSiteSettings({ ...siteSettings, seoTitle: e.target.value })}
+                    className="w-full px-4 py-2.5 bg-[#0A161D] border border-[#1E3A4B] rounded-xl text-xs text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono uppercase text-slate-300 font-bold mb-1">Default Homepage SEO Meta Description</label>
+                  <textarea
+                    rows={3}
+                    value={siteSettings.seoDescription || ''}
+                    onChange={(e) => updateSiteSettings({ ...siteSettings, seoDescription: e.target.value })}
+                    className="w-full px-4 py-2.5 bg-[#0A161D] border border-[#1E3A4B] rounded-xl text-xs text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono uppercase text-slate-300 font-bold mb-1">Footer Brand Summary</label>
+                  <textarea
+                    rows={2}
+                    value={siteSettings.footerTagline || ''}
+                    onChange={(e) => updateSiteSettings({ ...siteSettings, footerTagline: e.target.value })}
                     className="w-full px-4 py-2.5 bg-[#0A161D] border border-[#1E3A4B] rounded-xl text-xs text-white"
                   />
                 </div>
@@ -1619,13 +1806,16 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
               {/* Image URL & Preview */}
               <div>
                 <label className="block text-xs font-mono uppercase text-slate-300 font-bold mb-1">Main Image URL</label>
-                <div className="flex gap-3 items-center">
+                <div className="flex gap-2 items-center">
                   <input
                     type="text"
                     value={editingProduct.imageUrl || ''}
                     onChange={(e) => setEditingProduct({ ...editingProduct, imageUrl: e.target.value })}
                     className="flex-1 px-4 py-2.5 bg-[#0A161D] border border-[#1E3A4B] rounded-xl text-xs text-white"
                   />
+                  <button type="button" onClick={() => setMediaPickerTarget('product')} className="px-3 py-2.5 bg-[#172D3A] hover:bg-[#1E3A4B] border border-[#25495E] rounded-xl text-[11px] font-semibold text-[#38BDF8] shrink-0 cursor-pointer">
+                    Media Library
+                  </button>
                   <img src={editingProduct.imageUrl} alt="preview" className="w-10 h-10 rounded border border-[#1E3A4B] object-cover shrink-0" />
                 </div>
               </div>
@@ -1730,7 +1920,12 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
 
               <div>
                 <label className="block text-xs font-mono uppercase text-slate-300 font-bold mb-1">Main Image URL</label>
-                <input type="text" value={editingProject.imageUrl || ''} onChange={(e) => setEditingProject({ ...editingProject, imageUrl: e.target.value })} className="w-full px-4 py-2 bg-[#0A161D] border border-[#1E3A4B] rounded-xl text-xs text-white" />
+                <div className="flex gap-2">
+                  <input type="text" value={editingProject.imageUrl || ''} onChange={(e) => setEditingProject({ ...editingProject, imageUrl: e.target.value })} className="flex-1 px-4 py-2 bg-[#0A161D] border border-[#1E3A4B] rounded-xl text-xs text-white" />
+                  <button type="button" onClick={() => setMediaPickerTarget('project')} className="px-3 py-2 bg-[#172D3A] hover:bg-[#1E3A4B] border border-[#25495E] rounded-xl text-[11px] font-semibold text-[#38BDF8] shrink-0 cursor-pointer">
+                    Media Library
+                  </button>
+                </div>
               </div>
 
               <div>
@@ -1851,7 +2046,12 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
 
               <div>
                 <label className="block text-xs font-mono uppercase text-slate-300 font-bold mb-1">Cover Image URL</label>
-                <input type="text" value={editingBlog.coverImage || ''} onChange={(e) => setEditingBlog({ ...editingBlog, coverImage: e.target.value })} className="w-full px-4 py-2 bg-[#0A161D] border border-[#1E3A4B] rounded-xl text-xs text-white" />
+                <div className="flex gap-2">
+                  <input type="text" value={editingBlog.coverImage || ''} onChange={(e) => setEditingBlog({ ...editingBlog, coverImage: e.target.value })} className="flex-1 px-4 py-2 bg-[#0A161D] border border-[#1E3A4B] rounded-xl text-xs text-white" />
+                  <button type="button" onClick={() => setMediaPickerTarget('blog')} className="px-3 py-2 bg-[#172D3A] hover:bg-[#1E3A4B] border border-[#25495E] rounded-xl text-[11px] font-semibold text-[#38BDF8] shrink-0 cursor-pointer">
+                    Media Library
+                  </button>
+                </div>
               </div>
 
               <div className="pt-4 border-t border-[#1E3A4B] flex justify-end gap-3">
@@ -1874,7 +2074,12 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
               <input type="text" placeholder="Title" required value={editingCert.title || ''} onChange={(e) => setEditingCert({ ...editingCert, title: e.target.value })} className="w-full px-3 py-2 bg-[#0A161D] border border-[#1E3A4B] rounded text-xs text-white" />
               <input type="text" placeholder="Issuing Organization" value={editingCert.issuingOrganization || ''} onChange={(e) => setEditingCert({ ...editingCert, issuingOrganization: e.target.value })} className="w-full px-3 py-2 bg-[#0A161D] border border-[#1E3A4B] rounded text-xs text-white" />
               <input type="text" placeholder="Year" value={editingCert.issueYear || ''} onChange={(e) => setEditingCert({ ...editingCert, issueYear: e.target.value })} className="w-full px-3 py-2 bg-[#0A161D] border border-[#1E3A4B] rounded text-xs text-white" />
-              <input type="text" placeholder="Image URL" value={editingCert.imageUrl || ''} onChange={(e) => setEditingCert({ ...editingCert, imageUrl: e.target.value })} className="w-full px-3 py-2 bg-[#0A161D] border border-[#1E3A4B] rounded text-xs text-white" />
+              <div className="flex gap-2">
+                <input type="text" placeholder="Image URL" value={editingCert.imageUrl || ''} onChange={(e) => setEditingCert({ ...editingCert, imageUrl: e.target.value })} className="flex-1 px-3 py-2 bg-[#0A161D] border border-[#1E3A4B] rounded text-xs text-white" />
+                <button type="button" onClick={() => setMediaPickerTarget('certificate')} className="px-3 py-2 bg-[#172D3A] hover:bg-[#1E3A4B] border border-[#25495E] rounded text-[11px] font-semibold text-[#38BDF8] shrink-0 cursor-pointer">
+                  Media
+                </button>
+              </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button type="button" onClick={() => setEditingCert(null)} className="px-3 py-1.5 bg-[#172D3A] text-slate-300 rounded text-xs">Cancel</button>
                 <button type="submit" className="px-4 py-1.5 bg-[#08779A] text-white rounded text-xs font-bold cursor-pointer">Save</button>
@@ -1909,8 +2114,28 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
                   {viewingEnquiry.message || 'No additional notes provided.'}
                 </div>
               </div>
+              <div className="pt-2">
+                <strong className="text-white block mb-1">Internal Team Notes:</strong>
+                <textarea
+                  rows={3}
+                  value={enquiryNotesDraft}
+                  onChange={(e) => setEnquiryNotesDraft(e.target.value)}
+                  placeholder="Add internal follow-up notes, site visit date, or quote status..."
+                  className="w-full p-2.5 bg-[#0A161D] border border-[#1E3A4B] rounded text-slate-200 focus:outline-none focus:border-[#08779A]"
+                />
+              </div>
             </div>
-            <div className="pt-3 border-t border-[#1E3A4B] flex justify-end">
+            <div className="pt-3 border-t border-[#1E3A4B] flex items-center justify-end gap-2">
+              <button
+                onClick={() => {
+                  updateEnquiryNotes(viewingEnquiry.id, enquiryNotesDraft);
+                  setViewingEnquiry({ ...viewingEnquiry, internalNotes: enquiryNotesDraft });
+                  showSaveSuccess('Internal enquiry notes saved!');
+                }}
+                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-bold cursor-pointer"
+              >
+                Save Notes
+              </button>
               <button onClick={() => setViewingEnquiry(null)} className="px-4 py-2 bg-[#08779A] text-white rounded text-xs font-bold cursor-pointer">Close Panel</button>
             </div>
           </div>
@@ -1938,6 +2163,41 @@ export const AdminPanel: React.FC<{ onGoToSite: () => void }> = ({ onGoToSite })
               <button onClick={handleConfirmDelete} className="px-5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold cursor-pointer shadow-lg">
                 Delete Permanently
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* MODAL 9: MEDIA LIBRARY PICKER MODAL */}
+      {/* ========================================================================= */}
+      {mediaPickerTarget && (
+        <div className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4">
+          <div className="bg-[#11222C] border border-[#1E3A4B] rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#1E3A4B] pb-3">
+              <h3 className="text-sm font-black text-white uppercase tracking-wider">Select Photo from Media Library</h3>
+              <button onClick={() => setMediaPickerTarget(null)} className="text-slate-400 hover:text-white cursor-pointer"><X className="w-5 h-5" /></button>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 overflow-y-auto pr-1">
+              {gallery.filter((g) => g.type === 'photo').map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    if (mediaPickerTarget === 'product' && editingProduct) setEditingProduct({ ...editingProduct, imageUrl: item.url });
+                    if (mediaPickerTarget === 'project' && editingProject) setEditingProject({ ...editingProject, imageUrl: item.url });
+                    if (mediaPickerTarget === 'blog' && editingBlog) setEditingBlog({ ...editingBlog, coverImage: item.url });
+                    if (mediaPickerTarget === 'certificate' && editingCert) setEditingCert({ ...editingCert, imageUrl: item.url });
+                    setMediaPickerTarget(null);
+                  }}
+                  className="bg-[#0A161D] border border-[#1E3A4B] hover:border-[#38BDF8] rounded-xl overflow-hidden text-left group cursor-pointer transition-all"
+                >
+                  <div className="aspect-[4/3] bg-slate-900 overflow-hidden">
+                    <img src={item.url} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" loading="lazy" />
+                  </div>
+                  <p className="p-2 text-[11px] font-semibold text-slate-200 truncate">{item.title}</p>
+                </button>
+              ))}
             </div>
           </div>
         </div>

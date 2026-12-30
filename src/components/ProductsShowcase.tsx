@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { ProductDetailView } from './ProductDetailView';
 import { PRODUCTS_51_DATA, PRODUCT_CATEGORIES } from '../data/products51Data';
+import { useAdmin } from '../context/AdminContext';
 
 export interface ProductItemData {
   id: string;
@@ -262,6 +263,43 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({
   onSelectCategory,
   onSelectProduct,
 }) => {
+  const { products: adminProducts } = useAdmin();
+
+  const liveCatalogue = useMemo<ProductItemData[]>(() => {
+    if (!adminProducts || adminProducts.length === 0) return PRODUCT_CATALOGUE;
+    const publishedAdmin = adminProducts.filter((p) => p.published !== false);
+    const merged = PRODUCT_CATALOGUE.map((base) => {
+      const override = publishedAdmin.find((ap) => ap.id === base.id || (ap.slug && ap.slug === base.slug));
+      if (!override) return base;
+      return {
+        ...base,
+        name: override.name || base.name,
+        shortDescription: override.shortDesc || base.shortDescription,
+        fullOverview: override.fullDesc || base.fullOverview,
+        imageUrl: override.imageUrl || base.imageUrl,
+        galleryImages: override.galleryImages?.length ? override.galleryImages : base.galleryImages,
+        features: override.advantages?.length ? override.advantages : base.features,
+        specifications: Object.keys(override.specifications || {}).length ? { ...base.specifications, ...override.specifications } : base.specifications,
+      };
+    });
+    const extras: ProductItemData[] = publishedAdmin
+      .filter((ap) => !PRODUCT_CATALOGUE.some((b) => b.id === ap.id || (ap.slug && b.slug === ap.slug)))
+      .map((ap) => ({
+        id: ap.id,
+        slug: ap.slug || ap.id,
+        category: ap.category?.toLowerCase().includes('turnkey') || ap.category?.toLowerCase().includes('poly house') || ap.category?.toLowerCase().includes('greenhouse') ? 'turnkey-project' : 'product',
+        categoryLabel: ap.categoryLabel || ap.category || 'Product',
+        productCategory: ap.category,
+        name: ap.name,
+        shortDescription: ap.shortDesc,
+        fullOverview: ap.fullDesc || ap.shortDesc,
+        imageUrl: ap.imageUrl || '/products/Naturally Ventilated Poly House.png',
+        galleryImages: ap.galleryImages?.length ? ap.galleryImages : [ap.imageUrl || '/products/Naturally Ventilated Poly House.png'],
+        features: ap.advantages || [],
+        specifications: ap.specifications || {},
+      }));
+    return [...extras, ...merged];
+  }, [adminProducts]);
   // Normalize initial active pill - Default FIRST to All Products
   const getInitialPillId = (cat?: string | null): string => {
     if (!cat) return 'all-products';
@@ -326,7 +364,7 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({
       const q = searchQuery.toLowerCase().trim();
       const tokens = q.split(/\s+/).filter(Boolean);
 
-      return PRODUCT_CATALOGUE.filter((p) => {
+      return liveCatalogue.filter((p) => {
         const name = (p.name || '').toLowerCase();
         const cat = (p.productCategory || p.categoryLabel || '').toLowerCase();
         const desc = (p.shortDescription || p.fullOverview || '').toLowerCase();
@@ -344,18 +382,18 @@ export const ProductsShowcase: React.FC<ProductsShowcaseProps> = ({
     const pill = FILTER_PILLS.find(p => p.id === activeFilterId) || FILTER_PILLS[0];
 
     if (pill.type === 'turnkey') {
-      return TURNKEY_PROJECTS;
+      return liveCatalogue.filter((p) => p.category === 'turnkey-project');
     } else if (pill.type === 'all') {
-      return PRODUCT_CATALOGUE;
+      return liveCatalogue;
     } else if (pill.type === 'category' && pill.targetCat) {
-      return PRODUCTS_CATALOGUE_51.filter(p => p.productCategory === pill.targetCat);
+      return liveCatalogue.filter(p => p.productCategory === pill.targetCat);
     }
 
-    return TURNKEY_PROJECTS;
-  }, [activeFilterId, searchQuery]);
+    return liveCatalogue.filter((p) => p.category === 'turnkey-project');
+  }, [activeFilterId, searchQuery, liveCatalogue]);
 
   // If activeProductSlug is set, render ProductDetailView
-  const currentProduct = PRODUCT_CATALOGUE.find(
+  const currentProduct = liveCatalogue.find(
     (p) =>
       p.slug === activeProductSlug ||
       p.id === activeProductSlug ||

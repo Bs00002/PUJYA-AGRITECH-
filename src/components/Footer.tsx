@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({
   onSelectSolution,
   onOpenConsultationModal,
 }) => {
-  const { contactInfo } = useAdmin();
+  const { contactInfo, siteSettings } = useAdmin();
 
   const handleNavClick = (id: string, e?: React.MouseEvent) => {
     if (e) e.preventDefault();
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({
                 Protected Cultivation Infrastructure
               </p>
               <p className="text-sm text-[#E2F1F8] leading-relaxed max-w-sm font-normal">
-                Official platform of Pujya Agritech (Pujya Sales Corporation). Complete greenhouse, poly house, shade net, irrigation and climate-control solutions for modern agriculture.
+                {siteSettings?.footerTagline || 'Official platform of Pujya Agritech (Pujya Sales Corporation). Complete greenhouse, poly house, shade net, irrigation and climate-control solutions for modern agriculture.'}
               </p>
             </div>
 
@@ -248,7 +248,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="max-w-[1280px] w-[92%] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           
           <p>
-            © 2026 Pujya Agritech. All Rights Reserved.
+            {siteSettings?.copyrightText || '© 2026 Pujya Agritech. All Rights Reserved.'}
           </p>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2">

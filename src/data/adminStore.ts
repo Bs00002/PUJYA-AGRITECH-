@@ -108,6 +108,7 @@ export interface Enquiry {
   areaSqM?: number;
   location?: string;
   message: string;
+  internalNotes?: string;
   date: string;
   status: 'New' | 'Contacted' | 'In Progress' | 'Converted' | 'Closed';
 }
@@ -115,6 +116,9 @@ export interface Enquiry {
 export interface SiteSettings {
   companyName: string;
   logoText: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  footerTagline?: string;
   phone: string;
   whatsapp: string;
   email: string;
@@ -166,13 +170,16 @@ export interface ContactInfo {
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   companyName: 'Pujya Agritech',
   logoText: 'PUJYA AGRITECH',
+  seoTitle: 'Pujya Agritech (Pujya Sales Corporation) | Greenhouse & Polyhouse Manufacturer India',
+  seoDescription: 'Official website of Pujya Agritech (Pujya Sales Corporation), Ahmedabad, Gujarat. Turnkey Polyhouse, Greenhouse, Shade Net House & Drip Irrigation manufacturer with NHB/MIDH subsidy DPR support. BUILD • PLANT • GROW.',
+  footerTagline: 'Official platform of Pujya Agritech (Pujya Sales Corporation). Complete greenhouse, poly house, shade net, irrigation and climate-control solutions for modern agriculture.',
   phone: '+91 99744 31960 / +91 90814 12412',
   whatsapp: '+91 90814 12412',
   email: 'info@pujyaagritech.com',
   socialLinkedin: 'https://www.linkedin.com',
   socialFacebook: 'https://www.facebook.com/pujyasales',
   socialYoutube: 'https://www.youtube.com',
-  copyrightText: '© 2026 Pujya Agritech. All rights reserved.',
+  copyrightText: '© 2026 Pujya Agritech. All Rights Reserved.',
 };
 
 export const DEFAULT_HOME_CONTENT: HomeContent = {

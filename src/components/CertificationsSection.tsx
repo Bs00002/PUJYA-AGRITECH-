@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ZoomIn, ZoomOut, RotateCcw, X } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useAdmin } from '../context/AdminContext';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -37,8 +38,24 @@ export const CERTIFICATIONS: CertificationItem[] = [
 ];
 
 export const CertificationsSection: React.FC = () => {
+  const { certificates } = useAdmin();
   const shouldReduceMotion = useReducedMotion();
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null);
+
+  const liveCertifications: CertificationItem[] = useMemo(() => {
+    if (certificates && certificates.length > 0) {
+      const published = certificates.filter((c) => c.published !== false);
+      if (published.length > 0) {
+        return published.map((c) => ({
+          id: c.id,
+          title: c.title,
+          subHeader: c.issuingOrganization,
+          imagePreview: c.imageUrl,
+        }));
+      }
+    }
+    return CERTIFICATIONS;
+  }, [certificates]);
 
   // GSAP Animation Refs
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -233,7 +250,7 @@ export const CertificationsSection: React.FC = () => {
 
           {/* 3-Card Certificate Display with GSAP Entrance & Premium Hover */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
-            {CERTIFICATIONS.map((cert, idx) => {
+            {liveCertifications.map((cert, idx) => {
               const cardRef = idx === 0 ? card1Ref : idx === 1 ? card2Ref : card3Ref;
               return (
                 <div

@@ -1,5 +1,6 @@
 import express, { Request, Response, NextFunction } from "express";
 import path from "path";
+import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
@@ -394,6 +395,46 @@ app.post("/api/admin/logout", (req, res) => {
 // Protected Admin API Route for Enquiry Management
 app.get("/api/admin/quotes", requireAdminAuth, (_req, res) => {
   res.json({ success: true, quotes: quoteRequests });
+});
+
+// Persistent JSON CMS Store (preserves existing data across restarts)
+const CMS_DATA_DIR = path.join(process.cwd(), "data");
+const CMS_STORE_PATH = path.join(CMS_DATA_DIR, "cms-store.json");
+
+function readCmsStore(): Record<string, unknown> {
+  try {
+    if (fs.existsSync(CMS_STORE_PATH)) {
+      const raw = fs.readFileSync(CMS_STORE_PATH, "utf-8");
+      return JSON.parse(raw) as Record<string, unknown>;
+    }
+  } catch {
+    // Fallback to empty store on parse error
+  }
+  return {};
+}
+
+function writeCmsStore(payload: Record<string, unknown>): void {
+  if (!fs.existsSync(CMS_DATA_DIR)) {
+    fs.mkdirSync(CMS_DATA_DIR, { recursive: true });
+  }
+  fs.writeFileSync(CMS_STORE_PATH, JSON.stringify(payload, null, 2), "utf-8");
+}
+
+app.get("/api/cms", (_req, res) => {
+  const store = readCmsStore();
+  res.json({ success: true, data: store });
+});
+
+app.put("/api/cms", requireAdminAuth, (req, res) => {
+  try {
+    const current = readCmsStore();
+    const incoming = req.body && typeof req.body === "object" ? req.body : {};
+    const merged = { ...current, ...incoming, updatedAt: new Date().toISOString() };
+    writeCmsStore(merged);
+    res.json({ success: true, updatedAt: merged.updatedAt });
+  } catch {
+    res.status(500).json({ success: false, error: "Failed to persist CMS store." });
+  }
 });
 
 // 6. SERVER INITIALIZATION & VITE MIDDLEWARE

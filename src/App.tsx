@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { AdminProvider } from './context/AdminContext';
+import { AdminProvider, useAdmin } from './context/AdminContext';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { Footer } from './components/Footer';
@@ -102,6 +102,7 @@ const GLOBAL_LOCAL_BUSINESS_SCHEMA = {
 };
 
 function MainLayout() {
+  const { siteSettings } = useAdmin();
   const [activeTab, setActiveTab] = useState<string>('home');
   const [selectedProductSlug, setSelectedProductSlug] = useState<string | null>(null);
   const [selectedProductCategory, setSelectedProductCategory] = useState<string>('all-products');
@@ -430,8 +431,8 @@ function MainLayout() {
         };
       default:
         return {
-          title: 'Pujya Agritech (Pujya Sales Corporation) | Greenhouse & Polyhouse Manufacturer India',
-          description: 'Official website of Pujya Agritech (Pujya Sales Corporation), Ahmedabad, Gujarat. Turnkey Polyhouse, Greenhouse, Shade Net House & Drip Irrigation manufacturer with NHB/MIDH subsidy DPR support. BUILD • PLANT • GROW.',
+          title: siteSettings?.seoTitle || 'Pujya Agritech (Pujya Sales Corporation) | Greenhouse & Polyhouse Manufacturer India',
+          description: siteSettings?.seoDescription || 'Official website of Pujya Agritech (Pujya Sales Corporation), Ahmedabad, Gujarat. Turnkey Polyhouse, Greenhouse, Shade Net House & Drip Irrigation manufacturer with NHB/MIDH subsidy DPR support. BUILD • PLANT • GROW.',
           canonicalPath: '/',
           jsonLd: [
             GLOBAL_ORGANIZATION_SCHEMA,

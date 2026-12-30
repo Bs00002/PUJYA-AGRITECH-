@@ -1,17 +1,43 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { BLOG_POSTS } from '../data/blog';
 import { BlogPost } from '../types';
 import { ArrowRight, ChevronLeft, Calendar, Clock, User, Phone, CheckCircle2 } from 'lucide-react';
 import { SEOHead } from './SEOHead';
+import { useAdmin } from '../context/AdminContext';
 
 interface BlogViewProps {
   onOpenConsultationModal?: (itemName?: string) => void;
 }
 
 export const BlogView: React.FC<BlogViewProps> = ({ onOpenConsultationModal }) => {
+  const { blog } = useAdmin();
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
 
-  const liveBlogPosts: BlogPost[] = BLOG_POSTS;
+  const liveBlogPosts: BlogPost[] = useMemo(() => {
+    if (blog && blog.length > 0) {
+      const published = blog.filter((b) => b.published !== false);
+      if (published.length > 0) {
+        return published.map((b) => {
+          const match = BLOG_POSTS.find((bp) => bp.slug === b.slug || bp.id === b.id);
+          return {
+            id: b.id,
+            slug: b.slug,
+            title: b.title,
+            category: b.category || match?.category || 'Protected Cultivation',
+            author: b.author || match?.author || 'Pujya Agritech Engineering Team',
+            date: b.date || match?.date || '2026',
+            featuredImage: b.coverImage || match?.featuredImage || '/projects/vinayaka-farm/vinayaka-exterior-polyhouse.jpg',
+            excerpt: b.excerpt,
+            content: b.content,
+            readTime: b.readTime || match?.readTime || '5 min read',
+            seoTitle: b.seoTitle || match?.seoTitle,
+            metaDescription: b.seoDescription || match?.seoDescription,
+          };
+        });
+      }
+    }
+    return BLOG_POSTS;
+  }, [blog]);
 
   useEffect(() => {
     if (selectedPost) {

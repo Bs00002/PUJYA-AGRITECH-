@@ -69,6 +69,7 @@ interface AdminContextType {
   enquiries: Enquiry[];
   addEnquiry: (enquiry: Omit<Enquiry, 'id' | 'date' | 'status'>) => void;
   updateEnquiryStatus: (id: string, status: Enquiry['status']) => void;
+  updateEnquiryNotes: (id: string, internalNotes: string) => void;
   deleteEnquiry: (id: string) => void;
 
   resetToDefaults: () => void;
@@ -300,6 +301,27 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem(STORAGE_KEYS.ENQUIRIES, JSON.stringify(enquiries));
   }, [enquiries]);
 
+  // Sync CMS changes to Node backend (/api/cms) when authenticated with server session
+  useEffect(() => {
+    if (!isAdminLoggedIn || sessionStorage.getItem(STATIC_SESSION_KEY) === 'true') return;
+    fetch('/api/cms', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        siteSettings,
+        homeContent,
+        aboutUs,
+        certificates,
+        products,
+        projects,
+        gallery,
+        blog,
+        contactInfo,
+        enquiries,
+      }),
+    }).catch(() => {});
+  }, [isAdminLoggedIn, siteSettings, homeContent, aboutUs, certificates, products, projects, gallery, blog, contactInfo, enquiries]);
+
 const STATIC_ADMIN_USERNAME = 'admin';
 const STATIC_ADMIN_PASS_HASH = 'b652f1bfb5b1cc508cc4d7e2a111489277702695772d72d22b83d54c012f6515';
 const STATIC_SESSION_KEY = 'pujya_admin_static_session';
@@ -488,6 +510,10 @@ async function sha256Hex(input: string): Promise<string> {
     setEnquiries((prev) => prev.map((e) => (e.id === id ? { ...e, status } : e)));
   };
 
+  const updateEnquiryNotes = (id: string, internalNotes: string) => {
+    setEnquiries((prev) => prev.map((e) => (e.id === id ? { ...e, internalNotes } : e)));
+  };
+
   const deleteEnquiry = (id: string) => {
     setEnquiries((prev) => prev.filter((e) => e.id !== id));
   };
@@ -545,6 +571,7 @@ async function sha256Hex(input: string): Promise<string> {
         enquiries,
         addEnquiry,
         updateEnquiryStatus,
+        updateEnquiryNotes,
         deleteEnquiry,
         resetToDefaults,
       }}
