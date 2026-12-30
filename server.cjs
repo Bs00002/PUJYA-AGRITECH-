@@ -92,10 +92,10 @@ var adminLoginLimiter = (0, import_express_rate_limit.default)({
   legacyHeaders: false,
   message: { success: false, error: "Too many failed login attempts. Account temporarily locked for 15 minutes." }
 });
-var ADMIN_USERNAME = process.env.ADMIN_USERNAME || "pujya_root_admin";
-var currentAdminPasswordHash = process.env.ADMIN_PASSWORD_HASH || import_bcryptjs.default.hashSync("PjA!9vQ#7mL2@xR8$K4z!N6cT", 12);
+var ADMIN_USERNAME = process.env.ADMIN_USERNAME || "admin";
+var currentAdminPasswordHash = process.env.ADMIN_PASSWORD_HASH || import_bcryptjs.default.hashSync("adminpujya123@", 12);
 var activeAdminSessions = /* @__PURE__ */ new Map();
-var forcePasswordChange = true;
+var forcePasswordChange = false;
 function sanitizeInput(input) {
   if (typeof input !== "string") return "";
   return (0, import_sanitize_html.default)(input.trim(), {
